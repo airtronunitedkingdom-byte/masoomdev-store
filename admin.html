@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — MasoomDev Store</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<!-- Login -->
+<div class="login-wrap" id="login-view">
+  <div class="login-card">
+    <img src="assets/logo.svg" alt="MasoomDev">
+    <h1>MasoomDev Store Admin</h1>
+    <p>Paste your <b>ADMIN_API_KEY</b> to manage tools, licences and sales.
+       The key stays in this browser tab only (sessionStorage) — it is never saved in the site.</p>
+    <div class="err" id="login-err"></div>
+    <form id="login-form">
+      <div class="field"><label for="admin-key">Admin API key</label>
+      <input type="password" id="admin-key" autocomplete="off" placeholder="Paste ADMIN_API_KEY" required></div>
+      <button class="btn" type="submit" id="login-btn" style="width:100%">Log in</button>
+    </form>
+    <p class="small muted" style="margin-top:14px">Licensing API: <span id="login-api">https://api.masoomdev.store</span><br>
+    <a href="#" id="cms-only">Continue to content manager only →</a> (licences/sales need the key)</p>
+  </div>
+</div>
+
+<!-- WordPress-style shell -->
+<div class="shell" id="shell">
+  <div class="topbar">
+    <button class="hamb" id="hamb" aria-label="Menu">☰</button>
+    <span class="site"><img src="assets/logo.svg" alt="">MasoomDev Store</span>
+    <a class="view-site" href="index.html" target="_blank" rel="noopener">👁 View Site</a>
+    <span class="sp"></span>
+    <button id="publish-btn" disabled>Publish Changes</button>
+    <button id="logout-btn">Log out</button>
+  </div>
+  <nav class="sidebar" id="sidebar">
+    <a href="#dashboard" data-sec="dashboard">📊 Dashboard</a>
+    <a href="#tools" data-sec="tools">🧰 Tools</a>
+    <a href="#add-tool" data-sec="add-tool">➕ Add New Tool</a>
+    <a href="#blogs" data-sec="blogs">📝 Blogs</a>
+    <a href="#add-article" data-sec="add-article">➕ Add New Article</a>
+    <div class="sep"></div>
+    <a href="#sales" data-sec="sales">💰 Sales</a>
+    <a href="#licences" data-sec="licences">🔑 Licences</a>
+    <a href="#create-key" data-sec="create-key">🎫 Create Key</a>
+    <div class="sep"></div>
+    <a href="#settings" data-sec="settings">⚙️ Settings</a>
+  </nav>
+  <main class="content" id="content"></main>
+</div>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>

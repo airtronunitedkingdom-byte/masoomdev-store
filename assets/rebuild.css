@@ -1,0 +1,19 @@
+/* 🔀 Rebuild layout-shuffle pill — MasoomDev signature.
+   Default design is untouched until a visitor clicks Rebuild. */
+.rb-pill{position:fixed;right:14px;bottom:14px;z-index:150;width:118px;background:#14142a;color:#fff;
+  border-radius:18px;padding:10px;box-shadow:0 12px 34px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:7px;
+  font-family:"Segoe UI",system-ui,sans-serif;text-align:center}
+.rb-btn{border:0;cursor:pointer;border-radius:12px;padding:10px 6px;font-weight:800;font-size:.95rem;color:#fff;
+  background:linear-gradient(120deg,#6c2bc4,#2563eb)}
+.rb-btn:hover{filter:brightness(1.12)}
+.rb-label{font-size:.72rem;line-height:1.35;color:#cfd2ea;min-height:2em}
+.rb-label b{color:#fff;display:block;font-size:.78rem}
+.rb-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.rb-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a06be8,#5b9bff);border-radius:99px}
+.rb-bar.paused i{opacity:.35}
+.rb-row{display:flex;gap:6px}
+.rb-small{flex:1;border:1px solid rgba(255,255,255,.28);background:transparent;color:#e6e8f8;border-radius:9px;
+  padding:6px 2px;font-size:.74rem;font-weight:700;cursor:pointer}
+.rb-small:hover{background:rgba(255,255,255,.12)}
+@media(max-width:560px){.rb-pill{width:104px;right:10px;bottom:10px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.rb-bar i{transition:none}}

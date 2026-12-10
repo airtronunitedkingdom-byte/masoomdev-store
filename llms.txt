@@ -1,0 +1,49 @@
+# MasoomDev Store (masoomdev.store)
+
+> Store for MasoomDev Windows PC tools. Every tool has a free 30-day trial; plans are 30 Days $5, 90 Days $10, 180 Days $15, Lifetime $30 (USD), with 14-day refunds. Downloads: https://masoomdev.online/apps/ · Support: support@masoomdev.online / support@masoomdev.store · WhatsApp: +92-3414928858
+
+## Tools
+- [AlwaysOnTop](https://masoomdev.store/tools/alwaysontop.html) (AOT-001, Productivity): Pin any window on top of everything else.
+- [CursorFX](https://masoomdev.store/tools/cursorfx.html) (CFX-002, System & Performance): Cursor trails, click ripples and a shake-to-find spotlight.
+- [SysTelemetry](https://masoomdev.store/tools/systelemetry.html) (STM-003, System & Performance): Live CPU, RAM, GPU, disk and network dashboard with a desktop HUD.
+- [ClipVault](https://masoomdev.store/tools/clipvault.html) (CLV-004, Productivity): Searchable clipboard history — never lose a copy again.
+- [RecStudio](https://masoomdev.store/tools/recstudio.html) (RCS-005, Media & Creativity): Screen recorder to MP4 with microphone and system sound.
+- [ZipForge](https://masoomdev.store/tools/zipforge.html) (ZPF-006, Files & Folders): Real ZIP, 7Z and GZ compression with before/after size proof.
+- [CleanForge](https://masoomdev.store/tools/cleanforge.html) (CLF-007, System & Performance): Junk cleaner, safe registry cleaner and startup manager.
+- [KeyForge](https://masoomdev.store/tools/keyforge.html) (KYF-008, Productivity): A dedicated global hotkey for every application.
+- [TubeForge](https://masoomdev.store/tools/tubeforge.html) (TBF-009, Downloads & Sharing): Download videos and audio for offline watching.
+- [DeskForge](https://masoomdev.store/tools/deskforge.html) (DSF-010, Downloads & Sharing): Control another PC on your home network — fast and private.
+- [SnapForge](https://masoomdev.store/tools/snapforge.html) (SNF-011, Media & Creativity): Screenshots with annotation and text extraction (OCR).
+- [PDFForge](https://masoomdev.store/tools/pdfforge.html) (PDF-012, Files & Folders): Merge, split, rotate and convert PDFs — locally.
+- [AudioForge](https://masoomdev.store/tools/audioforge.html) (ADF-013, Media & Creativity): Convert, trim and tidy audio files.
+- [GameBoostForge](https://masoomdev.store/tools/gameboostforge.html) (GBF-014, System & Performance): Free up resources so your game gets the whole PC.
+- [ShareForge](https://masoomdev.store/tools/shareforge.html) (SHF-015, Downloads & Sharing): Share files between your devices without the cloud.
+- [AuthForge](https://masoomdev.store/tools/authforge.html) (ATF-016, Security & Privacy): Two-factor codes in an encrypted vault that opens directly.
+- [ResetForge](https://masoomdev.store/tools/resetforge.html) (RSF-017, System & Performance): Reset stuck Windows settings back to sane defaults.
+- [MenuForge](https://masoomdev.store/tools/menuforge.html) (MNF-018, Productivity): Your own custom menus, one shortcut away.
+- [UninstallForge](https://masoomdev.store/tools/uninstallforge.html) (UNF-019, System & Performance): Uninstall programs properly — leftovers included.
+- [ContextForge](https://masoomdev.store/tools/contextforge.html) (CTX-020, Productivity): Take control of the Explorer right-click menu.
+- [SheetSyncForge](https://masoomdev.store/tools/sheetsyncforge.html) (SSF-021, Productivity): Reconcile spreadsheets against reports, matched by order number.
+- [TaskForge](https://masoomdev.store/tools/taskforge.html) (TSK-022, Productivity): Reminders that actually get your attention.
+- [DownloadForge](https://masoomdev.store/tools/downloadforge.html) (DLF-023, Downloads & Sharing): Segmented multi-connection downloads with pause and resume.
+- [WakeForge](https://masoomdev.store/tools/wakeforge.html) (WKF-024, Downloads & Sharing): Diagnose and fix Wake-on-LAN so your PC wakes when called.
+- [MacroForge](https://masoomdev.store/tools/macroforge.html) (MAF-025, Automation & Control): Record mouse and keyboard macros, play them back exactly.
+- [FolderSizeForge](https://masoomdev.store/tools/foldersizeforge.html) (FSF-026, Files & Folders): See folder sizes, sorted biggest first — Explorer can't.
+- [CleanSweepForge](https://masoomdev.store/tools/cleansweepforge.html) (CSF-027, System & Performance): All-in-one PC cleaner and maintenance toolbox.
+- [UnlockForge](https://masoomdev.store/tools/unlockforge.html) (ULF-028, Files & Folders): Delete the folder Windows says is 'in use'.
+- [PaintForge](https://masoomdev.store/tools/paintforge.html) (PNF-029, Media & Creativity): A friendly image editor with layers and editable text.
+- [TextForge](https://masoomdev.store/tools/textforge.html) (TXF-030, Productivity): Type a shortcut, press Space, get the full text — in any app.
+- [ScreenRecForge](https://masoomdev.store/tools/screenrecforge.html) (SRF-031, Media & Creativity): Screen recording with a live drawing layer, MP4 or WebM.
+- [VoiceForge](https://masoomdev.store/tools/voiceforge.html) (VCF-032, Automation & Control): Control your mouse and keyboard entirely by voice.
+- [ExtForge](https://masoomdev.store/tools/extforge.html) (EXT-033, Productivity): Find where any browser extension lives on your PC — instantly.
+
+## Blog
+- [Every MasoomDev tool starts with a 30-day free trial](https://masoomdev.store/articles/30-day-free-trial-how-it-works.html) (2026-12-10): No card, no account, no watermark — download any tool, use every feature for 30 days, and only buy a key if it earns its place on your PC.
+- [VoiceForge: control your mouse and keyboard by voice](https://masoomdev.store/articles/voiceforge-control-pc-by-voice.html) (2026-12-09): Say "click stop" and VoiceForge finds the Stop button and clicks it. English and Roman Urdu commands, a numbered grid for precision, dictation, and optional AI Assist.
+- [How MasoomDev licence keys work](https://masoomdev.store/articles/how-masoomdev-licence-keys-work.html) (2026-12-08): Plans, device limits, moving a licence to a new PC, and refunds — the plain-English version of how keys, activation and deactivation work.
+
+## Pages
+- [All tools](https://masoomdev.store/tools.html)
+- [Pricing](https://masoomdev.store/pricing.html)
+- [Blog](https://masoomdev.store/blog.html)
+- [Support & Contact](https://masoomdev.store/support.html)

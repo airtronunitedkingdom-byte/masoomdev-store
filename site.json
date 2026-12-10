@@ -1,0 +1,30 @@
+{
+  "storeName": "MasoomDev Store",
+  "supportEmail": "support@masoomdev.online",
+  "supportEmail2": "support@masoomdev.store",
+  "whatsapp": "+92-3414928858",
+  "githubRepo": "airtronunitedkingdom-byte/masoomdev-store",
+  "apiBase": "https://api.masoomdev.store",
+  "plans": [
+    {
+      "key": "30d",
+      "label": "30 Days",
+      "price": 5
+    },
+    {
+      "key": "90d",
+      "label": "90 Days",
+      "price": 10
+    },
+    {
+      "key": "180d",
+      "label": "180 Days",
+      "price": 15
+    },
+    {
+      "key": "lifetime",
+      "label": "Lifetime",
+      "price": 30
+    }
+  ]
+}
