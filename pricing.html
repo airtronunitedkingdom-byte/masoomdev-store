@@ -4,16 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing — MasoomDev Store</title>
-<meta name="description" content="Simple per-tool pricing: 30 Days $5, 90 Days $10, 180 Days $15, Lifetime $30. Free 30-day trial first, 14-day refunds.">
+<meta name="description" content="Per-tool pricing for MasoomDev Windows tools: 30 Days from $5, Lifetime from $30. Free 30-day trial first, 14-day refunds.">
 <link rel="canonical" href="https://masoomdev.store/pricing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MasoomDev Store">
 <meta property="og:title" content="Pricing — MasoomDev Store">
-<meta property="og:description" content="Simple per-tool pricing: 30 Days $5, 90 Days $10, 180 Days $15, Lifetime $30. Free 30-day trial first, 14-day refunds.">
+<meta property="og:description" content="Per-tool pricing for MasoomDev Windows tools: 30 Days from $5, Lifetime from $30. Free 30-day trial first, 14-day refunds.">
 <meta property="og:url" content="https://masoomdev.store/pricing.html">
 <meta property="og:image" content="https://masoomdev.store/assets/logo.svg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6c2bc4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MasoomDev">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/rebuild.css">
 </head>
@@ -32,46 +39,49 @@
 </div></header>
 
 <main><section><div class="wrap">
-<div class="eyebrow">Pricing</div><h1 style="font-size:clamp(1.9rem,4.4vw,2.8rem)">One simple price list for every tool</h1>
-<p class="lead">Every tool in the store uses the same four plans. Try free for 30 days first — buy only if it earns its place on your PC.</p>
+<div class="eyebrow">Pricing</div><h1 style="font-size:clamp(1.9rem,4.4vw,2.8rem)">Simple plans, priced per tool</h1>
+<p class="lead">Every tool offers the same four plans — 30 Days, 90 Days, 180 Days and Lifetime — but each tool has its own prices. The cards show the range across the store; the table below lists every tool. Try free for 30 days first — buy only if it earns its place on your PC.</p>
 <div style="margin-top:40px"><div class="plans">
 <div class="plan">
 
 <h3>30 Days</h3>
-<div class="price"><span data-price-plan="30d">$5</span> <small>USD</small></div>
+<div class="price"><span data-price-summary="30d">$5</span> <small>USD</small></div>
 <ul><li>Full licence for 30 days</li>
 <li>Activate inside the app</li><li>Licence key delivered by email</li>
 <li>14-day full-refund promise</li></ul>
-<button class="btn btn-ghost" data-buy data-tool="" data-plan="30d">Buy 30 Days</button>
+<a class="btn btn-ghost" href="pricing.html#price-table">See per-tool prices</a>
 </div>
 <div class="plan">
 
 <h3>90 Days</h3>
-<div class="price"><span data-price-plan="90d">$10</span> <small>USD</small></div>
+<div class="price"><span data-price-summary="90d">$10</span> <small>USD</small></div>
 <ul><li>Full licence for 90 days</li>
 <li>Activate inside the app</li><li>Licence key delivered by email</li>
 <li>14-day full-refund promise</li></ul>
-<button class="btn btn-ghost" data-buy data-tool="" data-plan="90d">Buy 90 Days</button>
+<a class="btn btn-ghost" href="pricing.html#price-table">See per-tool prices</a>
 </div>
 <div class="plan">
 
 <h3>180 Days</h3>
-<div class="price"><span data-price-plan="180d">$15</span> <small>USD</small></div>
+<div class="price"><span data-price-summary="180d">$15</span> <small>USD</small></div>
 <ul><li>Full licence for 180 days</li>
 <li>Activate inside the app</li><li>Licence key delivered by email</li>
 <li>14-day full-refund promise</li></ul>
-<button class="btn btn-ghost" data-buy data-tool="" data-plan="180d">Buy 180 Days</button>
+<a class="btn btn-ghost" href="pricing.html#price-table">See per-tool prices</a>
 </div>
 <div class="plan pop">
 <span class="badge">Best value</span>
 <h3>Lifetime</h3>
-<div class="price"><span data-price-plan="lifetime">$30</span> <small>USD · one payment</small></div>
+<div class="price"><span data-price-summary="lifetime">$30</span> <small>USD · one payment</small></div>
 <ul><li>Yours forever, every update included</li>
 <li>Activate inside the app</li><li>Licence key delivered by email</li>
 <li>14-day full-refund promise</li></ul>
-<button class="btn btn-primary" data-buy data-tool="" data-plan="lifetime">Buy Lifetime</button>
+<a class="btn btn-primary" href="pricing.html#price-table">See per-tool prices</a>
 </div>
 </div></div>
+<h2 style="margin-top:52px">Price list — every tool</h2>
+<p class="muted">All prices in USD. Open a tool's page to buy its plan.</p>
+<div class="controls"><input class="search" id="price-search" type="search" placeholder="🔍 Search tools…" aria-label="Search tool prices"><span class="muted small" id="price-count"></span></div><div class="price-table-wrap"><table class="price-table" id="price-table"><thead><tr><th>Tool</th><th>30 Days</th><th>90 Days</th><th>180 Days</th><th>Lifetime</th></tr></thead><tbody id="price-table-body"><tr data-search="alwaysontop aot-001 productivity"><td><a href="tools/alwaysontop.html"><b>AlwaysOnTop</b></a><div class="small muted">AOT-001 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="cursorfx cfx-002 system &amp; performance"><td><a href="tools/cursorfx.html"><b>CursorFX</b></a><div class="small muted">CFX-002 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="systelemetry stm-003 system &amp; performance"><td><a href="tools/systelemetry.html"><b>SysTelemetry</b></a><div class="small muted">STM-003 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="clipvault clv-004 productivity"><td><a href="tools/clipvault.html"><b>ClipVault</b></a><div class="small muted">CLV-004 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="recstudio rcs-005 media &amp; creativity"><td><a href="tools/recstudio.html"><b>RecStudio</b></a><div class="small muted">RCS-005 · Media &amp; Creativity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="zipforge zpf-006 files &amp; folders"><td><a href="tools/zipforge.html"><b>ZipForge</b></a><div class="small muted">ZPF-006 · Files &amp; Folders</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="cleanforge clf-007 system &amp; performance"><td><a href="tools/cleanforge.html"><b>CleanForge</b></a><div class="small muted">CLF-007 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="keyforge kyf-008 productivity"><td><a href="tools/keyforge.html"><b>KeyForge</b></a><div class="small muted">KYF-008 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="tubeforge tbf-009 downloads &amp; sharing"><td><a href="tools/tubeforge.html"><b>TubeForge</b></a><div class="small muted">TBF-009 · Downloads &amp; Sharing</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="deskforge dsf-010 downloads &amp; sharing"><td><a href="tools/deskforge.html"><b>DeskForge</b></a><div class="small muted">DSF-010 · Downloads &amp; Sharing</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="snapforge snf-011 media &amp; creativity"><td><a href="tools/snapforge.html"><b>SnapForge</b></a><div class="small muted">SNF-011 · Media &amp; Creativity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="pdfforge pdf-012 files &amp; folders"><td><a href="tools/pdfforge.html"><b>PDFForge</b></a><div class="small muted">PDF-012 · Files &amp; Folders</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="audioforge adf-013 media &amp; creativity"><td><a href="tools/audioforge.html"><b>AudioForge</b></a><div class="small muted">ADF-013 · Media &amp; Creativity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="gameboostforge gbf-014 system &amp; performance"><td><a href="tools/gameboostforge.html"><b>GameBoostForge</b></a><div class="small muted">GBF-014 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="shareforge shf-015 downloads &amp; sharing"><td><a href="tools/shareforge.html"><b>ShareForge</b></a><div class="small muted">SHF-015 · Downloads &amp; Sharing</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="authforge atf-016 security &amp; privacy"><td><a href="tools/authforge.html"><b>AuthForge</b></a><div class="small muted">ATF-016 · Security &amp; Privacy</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="resetforge rsf-017 system &amp; performance"><td><a href="tools/resetforge.html"><b>ResetForge</b></a><div class="small muted">RSF-017 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="menuforge mnf-018 productivity"><td><a href="tools/menuforge.html"><b>MenuForge</b></a><div class="small muted">MNF-018 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="uninstallforge unf-019 system &amp; performance"><td><a href="tools/uninstallforge.html"><b>UninstallForge</b></a><div class="small muted">UNF-019 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="contextforge ctx-020 productivity"><td><a href="tools/contextforge.html"><b>ContextForge</b></a><div class="small muted">CTX-020 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="sheetsyncforge ssf-021 productivity"><td><a href="tools/sheetsyncforge.html"><b>SheetSyncForge</b></a><div class="small muted">SSF-021 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="taskforge tsk-022 productivity"><td><a href="tools/taskforge.html"><b>TaskForge</b></a><div class="small muted">TSK-022 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="downloadforge dlf-023 downloads &amp; sharing"><td><a href="tools/downloadforge.html"><b>DownloadForge</b></a><div class="small muted">DLF-023 · Downloads &amp; Sharing</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="wakeforge wkf-024 downloads &amp; sharing"><td><a href="tools/wakeforge.html"><b>WakeForge</b></a><div class="small muted">WKF-024 · Downloads &amp; Sharing</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="macroforge maf-025 automation &amp; control"><td><a href="tools/macroforge.html"><b>MacroForge</b></a><div class="small muted">MAF-025 · Automation &amp; Control</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="foldersizeforge fsf-026 files &amp; folders"><td><a href="tools/foldersizeforge.html"><b>FolderSizeForge</b></a><div class="small muted">FSF-026 · Files &amp; Folders</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="cleansweepforge csf-027 system &amp; performance"><td><a href="tools/cleansweepforge.html"><b>CleanSweepForge</b></a><div class="small muted">CSF-027 · System &amp; Performance</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="unlockforge ulf-028 files &amp; folders"><td><a href="tools/unlockforge.html"><b>UnlockForge</b></a><div class="small muted">ULF-028 · Files &amp; Folders</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="paintforge pnf-029 media &amp; creativity"><td><a href="tools/paintforge.html"><b>PaintForge</b></a><div class="small muted">PNF-029 · Media &amp; Creativity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="textforge txf-030 productivity"><td><a href="tools/textforge.html"><b>TextForge</b></a><div class="small muted">TXF-030 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="screenrecforge srf-031 media &amp; creativity"><td><a href="tools/screenrecforge.html"><b>ScreenRecForge</b></a><div class="small muted">SRF-031 · Media &amp; Creativity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="voiceforge vcf-032 automation &amp; control"><td><a href="tools/voiceforge.html"><b>VoiceForge</b></a><div class="small muted">VCF-032 · Automation &amp; Control</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr><tr data-search="extforge ext-033 productivity"><td><a href="tools/extforge.html"><b>ExtForge</b></a><div class="small muted">EXT-033 · Productivity</div></td><td>$5</td><td>$10</td><td>$15</td><td>$30</td></tr></tbody></table></div><div class="no-results" id="price-empty"><h3>No tools match that search</h3><p>Try a shorter word.</p></div>
 <div class="steps" style="margin-top:44px">
 <div class="step"><h3>🎁 Free trial first</h3><p class="muted">30 days, full features, no card. The trial is the real tool, not a demo.</p></div>
 <div class="step"><h3>✉️ Key by email</h3><p class="muted">Checkout sends your licence key straight to your inbox. Activate inside the app in seconds.</p></div>

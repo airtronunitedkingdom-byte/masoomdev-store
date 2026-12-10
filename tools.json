@@ -14,7 +14,29 @@
       "Remembers your settings between sessions"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "cursorfx",
@@ -31,7 +53,29 @@
       "Pixel-sharp on scaled (125%/150%) displays"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "systelemetry",
@@ -48,7 +92,29 @@
       "Startup boot-time analysis"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "clipvault",
@@ -65,7 +131,29 @@
       "Reusable templates with {date} and {time} placeholders"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "recstudio",
@@ -82,7 +170,29 @@
       "Lightweight — no account, no watermark"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "zipforge",
@@ -99,7 +209,29 @@
       "Fast, honest compression — no fake ratios"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "cleanforge",
@@ -116,7 +248,29 @@
       "Reversible startup manager"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "keyforge",
@@ -133,7 +287,29 @@
       "Brings running apps to front instead of reopening"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "tubeforge",
@@ -150,7 +326,29 @@
       "No browser extension needed"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "deskforge",
@@ -168,7 +366,29 @@
       "Optional AES-256 encrypted sessions"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "snapforge",
@@ -185,7 +405,29 @@
       "Tray-resident, one hotkey away"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "pdfforge",
@@ -202,7 +444,29 @@
       "Everything local — documents never leave your PC"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "audioforge",
@@ -219,7 +483,29 @@
       "Works fully offline"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "gameboostforge",
@@ -236,7 +522,29 @@
       "Lightweight — no overlay bloat"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "shareforge",
@@ -253,7 +561,29 @@
       "Simple enough for anyone to use"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "authforge",
@@ -271,7 +601,29 @@
       "Click any account to copy its code"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "resetforge",
@@ -288,7 +640,29 @@
       "Handy after big Windows updates"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "menuforge",
@@ -305,7 +679,29 @@
       "Lightweight and always ready"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "uninstallforge",
@@ -322,7 +718,29 @@
       "Your files kept by default"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "contextforge",
@@ -339,7 +757,29 @@
       "Changes are reversible"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "sheetsyncforge",
@@ -356,7 +796,29 @@
       "Built for seller earnings reconciliation"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "taskforge",
@@ -373,7 +835,29 @@
       "Tray-resident, negligible footprint"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "downloadforge",
@@ -390,7 +874,29 @@
       "Clean, always-light interface"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "wakeforge",
@@ -407,7 +913,29 @@
       "Clear pass/fail report, no jargon"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "macroforge",
@@ -424,7 +952,29 @@
       "Start/stop from hotkeys"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "foldersizeforge",
@@ -441,7 +991,29 @@
       "Background scanning with cancel"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "cleansweepforge",
@@ -458,7 +1030,29 @@
       "Startup control, restore points, drive wiper"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "unlockforge",
@@ -475,7 +1069,29 @@
       "Never terminates critical system processes"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "paintforge",
@@ -493,7 +1109,29 @@
       ".pfproj projects preserve layers and text"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "textforge",
@@ -510,7 +1148,29 @@
       "Private by design — nothing is logged"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "screenrecforge",
@@ -527,7 +1187,29 @@
       "Floating REC bar, pause that truly cuts, hotkeys"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "voiceforge",
@@ -545,7 +1227,29 @@
       "Optional AI Assist via your local router"
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   },
   {
     "slug": "extforge",
@@ -562,6 +1266,28 @@
       "One click opens the extension's folder"
     ],
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "plans": [
+      {
+        "key": "30d",
+        "label": "30 Days",
+        "price": 5
+      },
+      {
+        "key": "90d",
+        "label": "90 Days",
+        "price": 10
+      },
+      {
+        "key": "180d",
+        "label": "180 Days",
+        "price": 15
+      },
+      {
+        "key": "lifetime",
+        "label": "Lifetime",
+        "price": 30
+      }
+    ]
   }
 ]

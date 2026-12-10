@@ -1,6 +1,9 @@
 /* Runtime hydration: catalogue, featured, tool-page body and prices
    reflect the published tools.json / site.json without regeneration.
-   Static titles/meta/OG stay as generated (SEO). Draft tools are hidden. */
+   Pricing is PER TOOL: each tool's own "plans" in tools.json win;
+   site.json "plans" are only defaults for new tools / fallback for a
+   tool with no plans. Static titles/meta/OG stay as generated (SEO).
+   Draft tools are hidden. */
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -8,13 +11,31 @@
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function initials(n){var c=n.replace(/[^A-Z]/g,"");return c.length>=2?c.slice(0,2):n.slice(0,2);}
   function prefix(){ return (location.pathname.indexOf("/tools/") !== -1 || location.pathname.indexOf("/articles/") !== -1) ? "../" : ""; }
-  function card(t){
+  function money(v){ var n = Number(v); return isFinite(n) ? "$" + (n % 1 === 0 ? String(n) : String(Math.round(n*100)/100)) : "$" + v; }
+  /* This tool's own plans; site defaults fill any missing plan. */
+  function plansFor(t, defaults){
+    var own = {};
+    (t.plans || []).forEach(function(p){ if (p && p.key) own[p.key] = p; });
+    var base = (defaults && defaults.length) ? defaults : (t.plans || []);
+    return base.map(function(d){
+      var p = own[d.key] || {};
+      return { key: d.key, label: p.label || d.label, price: (p.price != null ? p.price : d.price) };
+    });
+  }
+  function priceOf(t, defaults, key){
+    var ps = plansFor(t, defaults);
+    for (var i = 0; i < ps.length; i++) if (ps[i].key === key) return ps[i].price;
+    return null;
+  }
+  function card(t, defaults){
     var search = esc((t.name+" "+t.product_id+" "+t.category+" "+t.tagline).toLowerCase());
+    var from = priceOf(t, defaults, "30d");
     return '<article class="card" data-cat="'+esc(t.category)+'" data-search="'+search+'">'
       +'<div style="display:flex;gap:14px;align-items:center"><div class="tile" style="--hue:'+(t.hue||260)+'">'+esc(initials(t.name))+'</div>'
       +'<div><h3><a href="'+prefix()+'tools/'+esc(t.slug)+'.html">'+esc(t.name)+'</a></h3><span class="pid">'+esc(t.product_id)+'</span></div></div>'
       +'<p class="tag">'+esc(t.tagline)+'</p>'
       +'<div class="card-foot"><span class="chip">'+esc(t.category)+'</span>'
+      +(from != null ? '<span class="from-price">From '+money(from)+'</span>' : '')
       +'<a class="btn btn-ghost btn-sm" href="'+prefix()+'tools/'+esc(t.slug)+'.html">View tool →</a></div></article>';
   }
 
@@ -86,22 +107,47 @@
     Promise.all([getJSON("tools.json"), getJSON("site.json"), getJSON("articles.json")]).then(function(res){
       var tools = res[0], site = res[1];
       renderArticles(res[2]);
-      if (site && site.plans) {
-        site.plans.forEach(function(p){
-          document.querySelectorAll('[data-price-plan="'+p.key+'"]').forEach(function(el){ el.textContent = "$"+p.price; });
-        });
-      }
       if (!tools || !tools.length) return;
+      var defaults = (site && site.plans) || [];
       var pub = tools.filter(function(t){ return t.status !== "draft"; });
+      /* Home/pricing summary: truthful range + minimum across tools. */
+      (defaults.length ? defaults : [{key:"30d"},{key:"90d"},{key:"180d"},{key:"lifetime"}]).forEach(function(d){
+        var vals = pub.map(function(t){ return Number(priceOf(t, defaults, d.key)); })
+                      .filter(function(v){ return isFinite(v); });
+        if (!vals.length) return;
+        var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+        document.querySelectorAll('[data-price-summary="'+d.key+'"]').forEach(function(el){
+          el.textContent = lo === hi ? money(lo) : money(lo) + "–" + money(hi);
+        });
+        document.querySelectorAll('[data-summary-min="'+d.key+'"]').forEach(function(el){
+          el.textContent = money(lo);
+        });
+      });
       var grid = document.getElementById("tool-grid");
       if (grid) {
-        grid.innerHTML = pub.map(card).join("");
+        grid.innerHTML = pub.map(function(t){ return card(t, defaults); }).join("");
         if (window.MD_initCatalogue) window.MD_initCatalogue();
       }
       var feat = document.getElementById("featured-grid");
       if (feat) {
         var f = pub.filter(function(t){ return t.featured; });
-        if (f.length) feat.innerHTML = f.map(card).join("");
+        if (f.length) feat.innerHTML = f.map(function(t){ return card(t, defaults); }).join("");
+      }
+      /* Pricing page: per-tool price table from tools.json. */
+      var tbody = document.getElementById("price-table-body");
+      if (tbody) {
+        var planDefs = defaults.length ? defaults
+          : [{key:"30d",label:"30 Days"},{key:"90d",label:"90 Days"},{key:"180d",label:"180 Days"},{key:"lifetime",label:"Lifetime"}];
+        tbody.innerHTML = pub.map(function(t){
+          var search = esc((t.name+" "+t.product_id+" "+t.category).toLowerCase());
+          var cells = planDefs.map(function(d){
+            var v = priceOf(t, defaults, d.key);
+            return "<td>" + (v != null ? money(v) : "—") + "</td>";
+          }).join("");
+          return '<tr data-search="'+search+'"><td><a href="tools/'+esc(t.slug)+'.html"><b>'+esc(t.name)+'</b></a>'
+            + '<div class="small muted">'+esc(t.product_id)+' · '+esc(t.category)+'</div></td>' + cells + '</tr>';
+        }).join("");
+        if (window.MD_initPriceSearch) window.MD_initPriceSearch();
       }
       var main = document.querySelector("main[data-tool-slug]");
       if (main) {
@@ -116,6 +162,12 @@
         }
         var set = function(id, v){ var el=document.getElementById(id); if(el&&v) el.textContent=v; };
         set("tool-name", t.name); set("tool-tagline", t.tagline); set("tool-desc", t.description);
+        /* This tool's own prices everywhere on its page. */
+        plansFor(t, defaults).forEach(function(p){
+          document.querySelectorAll('[data-tool-price="'+p.key+'"]').forEach(function(el){
+            el.textContent = money(p.price);
+          });
+        });
         var ul = document.getElementById("tool-features");
         if (ul && t.features) ul.innerHTML = t.features.map(function(f){return "<li>"+esc(f)+"</li>";}).join("");
       }

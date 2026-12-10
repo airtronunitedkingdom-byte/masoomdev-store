@@ -3,6 +3,12 @@
 Run:  python3 generate.py        (no build step needed on Vercel; commit the output)
 Edit tools.json to change the catalogue, then re-run. If tools.json is
 missing it is seeded from the TOOLS list below.
+
+Pricing is PER TOOL: each tool in tools.json carries its own "plans"
+array (key/label/price), editable individually in Admin → Edit Tool.
+site.json "plans" are only the defaults for new tools (and the runtime
+fallback for a tool with no plans of its own) — changing them never
+changes an existing tool's prices.
 """
 import json, os, html, datetime
 
@@ -13,7 +19,10 @@ EMAIL1 = "support@masoomdev.online"
 EMAIL2 = "support@masoomdev.store"
 WHATSAPP_DISPLAY = "+92-3414928858"
 WHATSAPP_URL = "https://wa.me/923414928858"
+# Default plans for NEW tools only (site.json "plans" overrides these).
+# Existing tools always use their own "plans" from tools.json.
 PLANS = [("30d", "30 Days", 5), ("90d", "90 Days", 10), ("180d", "180 Days", 15), ("lifetime", "Lifetime", 30)]
+SITE_PLANS = [{"key": k, "label": l, "price": p} for k, l, p in PLANS]
 
 # slug, name, product id, category, hue, tagline, description, features
 TOOLS = [
@@ -128,7 +137,54 @@ CATEGORIES = [
 ]
 FEATURED = ["voiceforge","screenrecforge","authforge","deskforge","paintforge","downloadforge"]
 
+def load_site_plans():
+    """Default plans for new tools, from site.json (fallback: PLANS)."""
+    global SITE_PLANS
+    path = os.path.join(ROOT, "site.json")
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                plans = json.load(f).get("plans")
+            if plans:
+                SITE_PLANS = [{"key": p["key"], "label": p["label"], "price": p["price"]} for p in plans]
+        except Exception:
+            pass
+    return SITE_PLANS
+
+def tool_plans(t):
+    """This tool's own plans; site defaults fill any missing plan."""
+    own = {p.get("key"): p for p in (t.get("plans") or [])}
+    out = []
+    for d in SITE_PLANS:
+        p = own.get(d["key"]) or {}
+        price = p.get("price", d["price"])
+        out.append({"key": d["key"], "label": p.get("label") or d["label"], "price": price})
+    return out
+
+def money(price):
+    try:
+        v = float(price)
+    except (TypeError, ValueError):
+        return "$" + str(price)
+    return "$" + (str(int(v)) if v == int(v) else ("%g" % v))
+
+def plan_price(t, key):
+    for p in tool_plans(t):
+        if p["key"] == key:
+            return p["price"]
+    return None
+
+def price_range(tools, key):
+    """(min, max) price for a plan across published tools."""
+    vals = [float(plan_price(t, key)) for t in tools if t.get("status") != "draft"]
+    return (min(vals), max(vals)) if vals else (0, 0)
+
+def range_text(tools, key):
+    lo, hi = price_range(tools, key)
+    return money(lo) if lo == hi else f"{money(lo)}–{money(hi)}"
+
 def load_tools():
+    load_site_plans()
     path = os.path.join(ROOT, "tools.json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -136,9 +192,11 @@ def load_tools():
         for t in tools:
             t.setdefault("featured", t["slug"] in FEATURED)
             t.setdefault("status", "published")
+            t.setdefault("plans", [dict(p) for p in SITE_PLANS])
         return tools
     tools = [dict(slug=s, name=n, product_id=p, category=c, hue=h, tagline=t,
-                  description=d, features=fe, featured=(s in FEATURED), status="published") for s, n, p, c, h, t, d, fe in TOOLS]
+                  description=d, features=fe, featured=(s in FEATURED), status="published",
+                  plans=[dict(x) for x in SITE_PLANS]) for s, n, p, c, h, t, d, fe in TOOLS]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(tools, f, indent=2, ensure_ascii=False)
     return tools
@@ -166,6 +224,13 @@ def head(title, desc, path, prefix=""):
 <meta property="og:image" content="{SITE}/assets/logo.svg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+<meta name="theme-color" content="#6c2bc4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MasoomDev">
+<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="stylesheet" href="{prefix}assets/rebuild.css">
 </head>
@@ -209,25 +274,58 @@ def card(t, prefix=""):
 <div style="display:flex;gap:14px;align-items:center"><div class="tile" style="--hue:{t['hue']}">{initials(t['name'])}</div>
 <div><h3><a href="{prefix}tools/{t['slug']}.html">{esc(t['name'])}</a></h3><span class="pid">{t['product_id']}</span></div></div>
 <p class="tag">{esc(t['tagline'])}</p>
-<div class="card-foot"><span class="chip">{esc(t['category'])}</span>
+<div class="card-foot"><span class="chip">{esc(t['category'])}</span><span class="from-price">From {money(plan_price(t, '30d'))}</span>
 <a class="btn btn-ghost btn-sm" href="{prefix}tools/{t['slug']}.html">View tool →</a></div>
 </article>"""
 
-def plans_html(slug=None, name=None):
+def plans_html(plans, slug=None, summary=False):
+    """Plan cards. Tool page: this tool's own prices (data-tool-price,
+    hydrated from tools.json). Summary (home/pricing): computed range
+    across tools (data-price-summary), never a universal price."""
     out = ['<div class="plans">']
-    for key, label, price in PLANS:
+    for p in plans:
+        key, label = p["key"], p["label"]
         pop = key == "lifetime"
+        if summary:
+            price_html = f'<span data-price-summary="{key}">{esc(p["text"])}</span>'
+        else:
+            price_html = f'<span data-tool-price="{key}">{money(p["price"])}</span>'
+        buy = (f'<a class="btn {"btn-primary" if pop else "btn-ghost"}" href="pricing.html#price-table">See per-tool prices</a>'
+               if summary else
+               f'<button class="btn {"btn-primary" if pop else "btn-ghost"}" data-buy data-tool="{slug or ""}" data-plan="{key}">Buy {label}</button>')
         out.append(f"""<div class="plan{' pop' if pop else ''}">
 {'<span class="badge">Best value</span>' if pop else ''}
 <h3>{label}</h3>
-<div class="price"><span data-price-plan="{key}">${price}</span> <small>USD{' · one payment' if pop else ''}</small></div>
+<div class="price">{price_html} <small>USD{' · one payment' if pop else ''}</small></div>
 <ul><li>{'Yours forever, every update included' if pop else f'Full licence for {label.lower()}'}</li>
 <li>Activate inside the app</li><li>Licence key delivered by email</li>
 <li>14-day full-refund promise</li></ul>
-<button class="btn {'btn-primary' if pop else 'btn-ghost'}" data-buy data-tool="{slug or ''}" data-plan="{key}">Buy {label}</button>
+{buy}
 </div>""")
     out.append("</div>")
     return "\n".join(out)
+
+def summary_plans(tools):
+    return [{"key": p["key"], "label": p["label"], "text": range_text(tools, p["key"])} for p in SITE_PLANS]
+
+def price_table_html(tools):
+    rows = []
+    for t in tools:
+        if t.get("status") == "draft":
+            continue
+        search = esc((t["name"] + " " + t["product_id"] + " " + t["category"]).lower())
+        cells = "".join(f'<td>{money(plan_price(t, p["key"]))}</td>' for p in SITE_PLANS)
+        rows.append(f'<tr data-search="{search}"><td><a href="tools/{t["slug"]}.html"><b>{esc(t["name"])}</b></a>'
+                    f'<div class="small muted">{esc(t["product_id"])} · {esc(t["category"])}</div></td>{cells}</tr>')
+    head_cells = "".join(f'<th>{esc(p["label"])}</th>' for p in SITE_PLANS)
+    return ('<div class="controls"><input class="search" id="price-search" type="search" '
+            'placeholder="🔍 Search tools…" aria-label="Search tool prices">'
+            '<span class="muted small" id="price-count"></span></div>'
+            '<div class="price-table-wrap"><table class="price-table" id="price-table">'
+            f'<thead><tr><th>Tool</th>{head_cells}</tr></thead>'
+            f'<tbody id="price-table-body">{"".join(rows)}</tbody></table></div>'
+            '<div class="no-results" id="price-empty"><h3>No tools match that search</h3>'
+            '<p>Try a shorter word.</p></div>')
 
 FAQ = [
  ("How does the free trial work?",
@@ -327,7 +425,7 @@ def build():
 <a class="btn btn-primary" href="{TRIAL_URL}">Start a free 30-day trial</a>
 <a class="btn btn-ghost" href="tools.html">Browse all {len(tools)} tools</a>
 </div>
-<div class="hero-points"><span>30-day free trial</span><span>From $5</span><span>14-day refunds</span><span>Works offline</span></div>
+<div class="hero-points"><span>30-day free trial</span><span>From <span data-summary-min="30d">{money(price_range(tools, '30d')[0])}</span></span><span>14-day refunds</span><span>Works offline</span></div>
 </div>
 <div class="hero-card"><h3>⭐ Featured tools</h3>{mini}
 <p class="small muted" style="margin-top:12px">Psst — press the 🔀 Rebuild button (bottom-right) and watch this page redesign itself. Content stays, layout shuffles.</p></div>
@@ -349,15 +447,15 @@ def build():
 <div class="steps" style="margin-top:26px">
 <div class="step"><div class="num">1</div><h3>Download</h3><p class="muted">Grab any tool from masoomdev.online. Small installers, standard Windows setup.</p></div>
 <div class="step"><div class="num">2</div><h3>30-day free trial</h3><p class="muted">Full features for 30 days. No card, no account, no watermark.</p></div>
-<div class="step"><div class="num">3</div><h3>Buy a key</h3><p class="muted">From $5 for 30 days, or $30 once for Lifetime. Key arrives by email.</p></div>
+<div class="step"><div class="num">3</div><h3>Buy a key</h3><p class="muted">From <span data-summary-min="30d">{money(price_range(tools, '30d')[0])}</span> for 30 days, or Lifetime from <span data-summary-min="lifetime">{money(price_range(tools, 'lifetime')[0])}</span> once — each tool has its own prices. Key arrives by email.</p></div>
 <div class="step"><div class="num">4</div><h3>Activate in-app</h3><p class="muted">About → Activate, paste your key, done. Deactivate anytime to move PCs.</p></div>
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap">
 <div class="eyebrow">Pricing</div><h2>Honest prices, per tool</h2>
-<p class="lead">Same simple plans for every tool in the store. Checkout is opening soon — trials are open now.</p>
-<div style="margin-top:34px">{plans_html()}</div>
-<p class="small muted" style="margin-top:16px">Prices in USD. Full refund within 14 days. See <a href="pricing.html">pricing details</a>.</p>
+<p class="lead">Four simple plans — and every tool carries its own prices, so the cards below show the range across the store. Checkout is opening soon — trials are open now.</p>
+<div style="margin-top:34px">{plans_html(summary_plans(tools), summary=True)}</div>
+<p class="small muted" style="margin-top:16px">Prices in USD and vary by tool. Full refund within 14 days. See the <a href="pricing.html#price-table">full per-tool price table</a>.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -408,7 +506,7 @@ def build():
         feats = "\n".join(f"<li>{esc(f)}</li>" for f in t["features"])
         rel = "\n".join(card(x, "../") for x in related)
         page = head(f"{t['name']} ({t['product_id']}) — {t['tagline']} | MasoomDev Store",
-                    f"{t['name']}: {t['tagline']} Free 30-day trial, plans from $5, Lifetime $30. Windows 10/11.",
+                    f"{t['name']}: {t['tagline']} Free 30-day trial, plans from {money(plan_price(t, '30d'))}, Lifetime {money(plan_price(t, 'lifetime'))}. Windows 10/11.",
                     f"/tools/{t['slug']}.html", "../") + f"""
 <main data-tool-slug="{t['slug']}"><section><div class="wrap">
 <div class="crumb"><a href="../index.html">Store</a> › <a href="../tools.html">All Tools</a> › <a href="../tools.html?cat={esc(t['category'])}">{esc(t['category'])}</a> › {esc(t['name'])}</div>
@@ -427,17 +525,17 @@ def build():
 <div class="kv"><span>Install location</span><b>C:\\Program Files (changeable)</b></div>
 <div class="kv"><span>Internet</span><b>Only for activation &amp; updates</b></div>
 <h2 style="margin-top:34px">Plans for {esc(t['name'])}</h2>
-<p class="muted">Start free for 30 days. Keep it from $5 — or own it forever for $30.</p>
-<div style="margin-top:30px">{plans_html(t['slug'], t['name'])}</div>
+<p class="muted">Start free for 30 days. Keep it from <span data-tool-price="30d">{money(plan_price(t, '30d'))}</span> — or own it forever for <span data-tool-price="lifetime">{money(plan_price(t, 'lifetime'))}</span>.</p>
+<div style="margin-top:30px">{plans_html(tool_plans(t), t['slug'])}</div>
 </div>
 <aside class="side-card">
 <h3>Get {esc(t['name'])}</h3>
 <p class="muted small">Full features free for 30 days. No card, no account.</p>
 <a class="btn btn-primary" href="{TRIAL_URL}">Free 30-day trial</a>
-<button class="btn btn-ghost" data-buy data-tool="{t['slug']}" data-plan="lifetime">Buy Lifetime — $30</button>
+<button class="btn btn-ghost" data-buy data-tool="{t['slug']}" data-plan="lifetime">Buy Lifetime — <span data-tool-price="lifetime">{money(plan_price(t, 'lifetime'))}</span></button>
 <div class="kv"><span>Product ID</span><b>{t['product_id']}</b></div>
 <div class="kv"><span>Trial</span><b>30 days, full features</b></div>
-<div class="kv"><span>Plans</span><b>$5 · $10 · $15 · $30</b></div>
+<div class="kv"><span>Plans</span><b>{' · '.join(f'<span data-tool-price="{p["key"]}">{money(p["price"])}</span>' for p in tool_plans(t))}</b></div>
 <div class="kv"><span>Refund</span><b>14 days, full</b></div>
 <div class="kv"><span>Support</span><b>support@masoomdev.online</b></div>
 </aside>
@@ -499,11 +597,14 @@ def build():
 
     # ---------- Pricing ----------
     pricing = head("Pricing — MasoomDev Store",
-                   "Simple per-tool pricing: 30 Days $5, 90 Days $10, 180 Days $15, Lifetime $30. Free 30-day trial first, 14-day refunds.", "/pricing.html") + f"""
+                   f"Per-tool pricing for MasoomDev Windows tools: 30 Days from {money(price_range(tools, '30d')[0])}, Lifetime from {money(price_range(tools, 'lifetime')[0])}. Free 30-day trial first, 14-day refunds.", "/pricing.html") + f"""
 <main><section><div class="wrap">
-<div class="eyebrow">Pricing</div><h1 style="font-size:clamp(1.9rem,4.4vw,2.8rem)">One simple price list for every tool</h1>
-<p class="lead">Every tool in the store uses the same four plans. Try free for 30 days first — buy only if it earns its place on your PC.</p>
-<div style="margin-top:40px">{plans_html()}</div>
+<div class="eyebrow">Pricing</div><h1 style="font-size:clamp(1.9rem,4.4vw,2.8rem)">Simple plans, priced per tool</h1>
+<p class="lead">Every tool offers the same four plans — 30 Days, 90 Days, 180 Days and Lifetime — but each tool has its own prices. The cards show the range across the store; the table below lists every tool. Try free for 30 days first — buy only if it earns its place on your PC.</p>
+<div style="margin-top:40px">{plans_html(summary_plans(tools), summary=True)}</div>
+<h2 style="margin-top:52px">Price list — every tool</h2>
+<p class="muted">All prices in USD. Open a tool's page to buy its plan.</p>
+{price_table_html(tools)}
 <div class="steps" style="margin-top:44px">
 <div class="step"><h3>🎁 Free trial first</h3><p class="muted">30 days, full features, no card. The trial is the real tool, not a demo.</p></div>
 <div class="step"><h3>✉️ Key by email</h3><p class="muted">Checkout sends your licence key straight to your inbox. Activate inside the app in seconds.</p></div>
@@ -582,8 +683,8 @@ def build():
         "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "\n</urlset>\n"
     write("sitemap.xml", sitemap)
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {SITE}/sitemap.xml\n")
-    llms = "# MasoomDev Store (masoomdev.store)\n\n> Store for MasoomDev Windows PC tools. Every tool has a free 30-day trial; plans are 30 Days $5, 90 Days $10, 180 Days $15, Lifetime $30 (USD), with 14-day refunds. Downloads: https://masoomdev.online/apps/ · Support: support@masoomdev.online / support@masoomdev.store · WhatsApp: +92-3414928858\n\n## Tools\n" + \
-        "\n".join(f"- [{t['name']}]({SITE}/tools/{t['slug']}.html) ({t['product_id']}, {t['category']}): {t['tagline']}" for t in tools) + \
+    llms = f"# MasoomDev Store (masoomdev.store)\n\n> Store for MasoomDev Windows PC tools. Every tool has a free 30-day trial and its own prices for four plans (30 Days, 90 Days, 180 Days, Lifetime; USD) — 30 Days from {money(price_range(tools, '30d')[0])}, Lifetime from {money(price_range(tools, 'lifetime')[0])} — with 14-day refunds. Full price list: {SITE}/pricing.html · Downloads: https://masoomdev.online/apps/ · Support: support@masoomdev.online / support@masoomdev.store · WhatsApp: +92-3414928858\n\n## Tools\n" + \
+        "\n".join(f"- [{t['name']}]({SITE}/tools/{t['slug']}.html) ({t['product_id']}, {t['category']}): {t['tagline']} Plans: " + ", ".join(f"{p['label']} {money(p['price'])}" for p in tool_plans(t)) + "." for t in tools) + \
         f"\n\n## Blog\n" + "\n".join(f"- [{a['title']}]({SITE}/articles/{a['slug']}.html) ({a.get('date','')}): {a.get('excerpt','')}" for a in published_articles) + \
         f"\n\n## Pages\n- [All tools]({SITE}/tools.html)\n- [Pricing]({SITE}/pricing.html)\n- [Blog]({SITE}/blog.html)\n- [Support & Contact]({SITE}/support.html)\n"
     write("llms.txt", llms)
@@ -594,7 +695,11 @@ def build():
 Static store website for the {len(tools)} MasoomDev Windows PC tools. No build step:
 deploy this folder as-is (Vercel: framework preset "Other", output = root).
 
-- `tools.json` — the catalogue (single source of truth). Edit, then run `python3 generate.py`.
+- `tools.json` — the catalogue (single source of truth), including each
+  tool's own `plans` prices (per-tool pricing). Edit, then run `python3 generate.py`.
+- `site.json` — store settings; its `plans` are only the DEFAULT prices
+  pre-filled for new tools in Admin (changing them never changes an
+  existing tool's prices).
 - `articles.json` — blog articles (title/slug/excerpt/body/date/tags/status). Managed
   from Admin → Blogs; public blog.html + articles/<slug>.html hydrate from it.
 - `generate.py` — regenerates every HTML page, sitemap.xml, robots.txt, llms.txt.
@@ -602,13 +707,18 @@ deploy this folder as-is (Vercel: framework preset "Other", output = root).
   (paste price IDs at the top to switch Buy buttons live; until then they honestly
   say "Checkout opening soon").
 - `assets/rebuild.js` — the 🔀 Rebuild layout-shuffle pill (client-side only).
+- PWA: `manifest.webmanifest` + `sw.js` (installable on mobile/PC, offline
+  app shell). JSON is network-first so Admin-published changes stay fresh;
+  admin.html is never cached. Bump `VERSION` in sw.js when the shell
+  (HTML/CSS/JS) changes so old caches are cleaned.
 
 Trials download from https://masoomdev.online/apps/ · Support: support@masoomdev.online / support@masoomdev.store · WhatsApp: +92-3414928858
 
 ## Admin panel (/admin.html — unlinked, noindex)
 
 WordPress-style CMS + licensing panel. Log in with the ADMIN_API_KEY
-(sessionStorage only). Edit tools/prices/settings, then **Publish Changes**
+(sessionStorage only). Edit tools (each tool's prices live in its own
+Edit Tool form), settings, then **Publish Changes**
 commits tools.json/site.json to GitHub (token pasted in Settings, session
 only) and Vercel redeploys; the public site hydrates from those JSON files
 at runtime. Fallback: Download tools.json and commit manually.

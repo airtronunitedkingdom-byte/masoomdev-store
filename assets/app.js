@@ -22,6 +22,8 @@ const PADDLE_CONFIG = {
 
 (function () {
   "use strict";
+  var scriptSrc = (document.currentScript && document.currentScript.src) || "";
+  var siteRoot = scriptSrc.replace(/assets\/app\.js.*$/, "");
 
   /* Theme (light default, dark toggle, remembered) */
   var root = document.documentElement;
@@ -47,9 +49,62 @@ const PADDLE_CONFIG = {
     }
     initCatalogue();
     initBlogSearch();
+    initPriceSearch();
     initBuyButtons();
     initWhatsApp();
+    initPwa();
   });
+
+  /* PWA: service worker (public pages only — admin never loads app.js)
+     + subtle Install button shown only when the browser offers install. */
+  function initPwa() {
+    if ("serviceWorker" in navigator && siteRoot) {
+      navigator.serviceWorker.register(siteRoot + "sw.js").catch(function () {});
+    }
+    var dismissed = false;
+    try { dismissed = localStorage.getItem("md-install-dismissed") === "1"; } catch (e) {}
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                     window.navigator.standalone === true;
+    if (dismissed || standalone) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "install-btn";
+    btn.className = "install-btn";
+    btn.textContent = "📲 Install app";
+    btn.style.display = "none";
+    var themeBtn = document.getElementById("theme-btn");
+    if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(btn, themeBtn);
+    else document.body.appendChild(btn);
+
+    var deferred = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.style.display = "";
+    });
+    btn.addEventListener("click", function () {
+      if (!deferred) { btn.style.display = "none"; return; }
+      var promptEvent = deferred;
+      deferred = null;
+      promptEvent.prompt();
+      if (promptEvent.userChoice) {
+        promptEvent.userChoice.then(function (choice) {
+          btn.style.display = "none";
+          if (!choice || choice.outcome !== "accepted") {
+            try { localStorage.setItem("md-install-dismissed", "1"); } catch (e) {}
+          }
+        }).catch(function () { btn.style.display = "none"; });
+      } else {
+        btn.style.display = "none";
+      }
+    });
+    window.addEventListener("appinstalled", function () {
+      btn.style.display = "none";
+      deferred = null;
+      try { localStorage.setItem("md-install-dismissed", "1"); } catch (e) {}
+    });
+  }
 
   /* Catalogue live search + category filter (tools.html) */
   window.MD_initCatalogue = initCatalogue;
@@ -136,6 +191,30 @@ const PADDLE_CONFIG = {
     }
     grid._mdApply = function(){ cards = Array.prototype.slice.call(grid.querySelectorAll(".blog-card")); apply(); };
     if (search) search.addEventListener("input", apply);
+    apply();
+  }
+
+  /* Pricing page: live search over the per-tool price table */
+  window.MD_initPriceSearch = initPriceSearch;
+  function initPriceSearch() {
+    var tbody = document.getElementById("price-table-body");
+    if (!tbody) return;
+    var search = document.getElementById("price-search");
+    var count = document.getElementById("price-count");
+    var empty = document.getElementById("price-empty");
+    function apply() {
+      var q = search ? (search.value || "").trim().toLowerCase() : "";
+      var rows = tbody.querySelectorAll("tr[data-search]");
+      var shown = 0;
+      rows.forEach(function (r) {
+        var show = !q || r.getAttribute("data-search").indexOf(q) !== -1;
+        r.style.display = show ? "" : "none";
+        if (show) shown++;
+      });
+      if (count) count.textContent = shown + " of " + rows.length + " tools";
+      if (empty) empty.style.display = shown ? "none" : "block";
+    }
+    if (search && !search._mdInit) { search._mdInit = true; search.addEventListener("input", apply); }
     apply();
   }
 

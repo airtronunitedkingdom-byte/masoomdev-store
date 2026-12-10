@@ -9,6 +9,22 @@
   var CATS = ["Productivity","Files & Folders","Media & Creativity","System & Performance",
               "Security & Privacy","Downloads & Sharing","Automation & Control"];
 
+  /* Pricing is PER TOOL: each tool carries its own "plans" in tools.json.
+     site.json "plans" are only the defaults pre-filled for NEW tools —
+     changing them never alters an existing tool's prices. */
+  function defaultPlans() {
+    var p = (state.site && state.site.plans) || [];
+    return p.map(function(x){ return { key:x.key, label:x.label, price:x.price }; });
+  }
+  function toolPlans(t) {
+    var own = {};
+    (t.plans || []).forEach(function(p){ if (p && p.key) own[p.key] = p; });
+    return defaultPlans().map(function(d){
+      var p = own[d.key] || {};
+      return { key:d.key, label:p.label || d.label, price:(p.price != null ? p.price : d.price) };
+    });
+  }
+
   function apiBase(){ return (state.site && state.site.apiBase) || "https://api.masoomdev.store"; }
   function adminKey(){ try { return sessionStorage.getItem("md-admin-key") || ""; } catch(e){ return ""; } }
   function ghToken(){ try { return sessionStorage.getItem("md-gh-token") || ""; } catch(e){ return ""; } }
@@ -137,11 +153,12 @@
       + "<a class='btn btn-sm' href='#add-tool'>➕ Add New</a>"
       + "<button class='btn btn-ghost btn-sm' id='export-btn'>⬇ Download tools.json</button></div>"
       + "<div class='panel'><div class='table-wrap'><table id='tools-table'>"
-      + "<tr><th>Name</th><th>Product ID</th><th>Category</th><th>Status</th><th>Featured</th><th>Actions</th></tr>"
+      + "<tr><th>Name</th><th>Product ID</th><th>Category</th><th>Prices (30d → Lifetime)</th><th>Status</th><th>Featured</th><th>Actions</th></tr>"
       + state.tools.map(function(t){
           return "<tr data-search='"+esc((t.name+" "+t.product_id+" "+t.category).toLowerCase())+"'>"
             +"<td><b>"+esc(t.name)+"</b><div class='small muted'>"+esc(t.tagline)+"</div></td>"
             +"<td>"+esc(t.product_id)+"</td><td>"+esc(t.category)+"</td>"
+            +"<td class='small'>"+toolPlans(t).map(function(p){return "$"+esc(p.price);}).join(" · ")+"</td>"
             +"<td><span class='badge "+(t.status==="draft"?"draft":"pub")+"'>"+esc(t.status||"published")+"</span></td>"
             +"<td>"+(t.featured?"<span class='badge star'>★ Featured</span>":"")+"</td>"
             +"<td class='row-actions'><button class='btn btn-ghost btn-sm' data-edit='"+esc(t.slug)+"'>Edit</button>"
@@ -191,6 +208,13 @@
       + "<option value='published'"+(t.status!=="draft"?" selected":"")+">Published</option>"
       + "<option value='draft'"+(t.status==="draft"?" selected":"")+">Draft (hidden)</option></select></div>"
       + "<div class='field'><label>Icon colour (hue 0–360)</label><input id='f-hue' type='number' min='0' max='360' value='"+(t.hue||260)+"'></div>"
+      + "<div class='field full'><label style='font-size:1rem;margin-top:10px'>💲 This tool's prices (USD)</label>"
+      + "<div class='small muted'>Each tool has its own prices — these four belong to <b>"+esc(t.name||"this tool")+"</b> only"
+      + (isNew ? " (pre-filled from Settings → Default prices for new tools)" : "") + ".</div></div>"
+      + toolPlans(t).map(function(p){
+          return "<div class='field'><label>"+esc(p.label)+" price (USD)</label>"
+            + "<input id='f-price-"+esc(p.key)+"' type='number' min='0' step='0.01' required value='"+esc(p.price)+"'></div>";
+        }).join("")
       + "</div>"
       + "<label class='check'><input type='checkbox' id='f-featured'"+(t.featured?" checked":"")+"> ★ Featured on home page</label>"
       + "<div style='display:flex;gap:10px;margin-top:10px'><button class='btn' type='submit'>"+(isNew?"Add Tool":"Save Changes")+"</button>"
@@ -211,6 +235,10 @@
       t.features = $("#f-feat",c).value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
       t.status = $("#f-status",c).value; t.hue = Number($("#f-hue",c).value)||260;
       t.featured = $("#f-featured",c).checked;
+      t.plans = toolPlans(t).map(function(p){
+        var v = Number($("#f-price-"+p.key, c).value);
+        return { key:p.key, label:p.label, price:(isFinite(v) && v >= 0 ? v : p.price) };
+      });
       if (isNew) state.tools.push(t);
       state.dirtyTools = true; markDirty();
       var ok = $("#form-ok",c);
@@ -226,7 +254,8 @@
   }
   function renderAddTool(c) {
     toolForm(c, { name:"", slug:"", product_id:"", category:CATS[0], tagline:"", description:"",
-                  features:[], hue:260, featured:false, status:"draft" }, true);
+                  features:[], hue:260, featured:false, status:"draft",
+                  plans:defaultPlans() }, true);
   }
 
 
@@ -421,8 +450,8 @@
   function renderSettings(c) {
     var s = state.site;
     var planFields = s.plans.map(function(p,i){
-      return "<div class='field'><label>"+esc(p.label)+" price (USD)</label>"
-        + "<input type='number' min='0' step='1' data-plan='"+i+"' value='"+p.price+"'></div>";
+      return "<div class='field'><label>Default "+esc(p.label)+" price (USD)</label>"
+        + "<input type='number' min='0' step='0.01' data-plan='"+i+"' value='"+p.price+"'></div>";
     }).join("");
     c.innerHTML = "<h1>Settings</h1><p class='sub'>Store settings publish to <b>site.json</b> with the same Publish flow. Tokens stay in this tab only.</p>"
       + "<form id='set-form' class='panel'><h2>Store</h2><div class='form-grid'>"
@@ -430,7 +459,9 @@
       + "<div class='field'><label>Support email</label><input id='s-email' value='"+esc(s.supportEmail)+"'></div>"
       + "<div class='field'><label>Store support email</label><input id='s-email2' value='"+esc(s.supportEmail2||"support@masoomdev.store")+"'></div>"
       + "<div class='field'><label>WhatsApp</label><input id='s-whatsapp' value='"+esc(s.whatsapp||"+92-3414928858")+"'></div>"
-      + planFields
+      + "</div><h2 style='margin-top:22px'>Default prices for new tools</h2>"
+      + "<p class='small muted'>These are only pre-filled when you <b>Add New Tool</b>. Every existing tool keeps its own prices — edit those in <b>Tools → Edit</b>. Changing these defaults does <b>not</b> change any existing tool.</p>"
+      + "<div class='form-grid'>" + planFields
       + "</div><h2 style='margin-top:22px'>Publishing (GitHub → Vercel)</h2><div class='form-grid'>"
       + "<div class='field'><label>GitHub repo (owner/name)</label><input id='s-repo' value='"+esc(s.githubRepo)+"'></div>"
       + "<div class='field'><label>GitHub token (session only, never saved to site)</label>"
