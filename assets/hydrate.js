@@ -12,6 +12,31 @@
   function initials(n){var c=n.replace(/[^A-Z]/g,"");return c.length>=2?c.slice(0,2):n.slice(0,2);}
   function prefix(){ return (location.pathname.indexOf("/tools/") !== -1 || location.pathname.indexOf("/articles/") !== -1) ? "../" : ""; }
   function money(v){ var n = Number(v); return isFinite(n) ? "$" + (n % 1 === 0 ? String(n) : String(Math.round(n*100)/100)) : "$" + v; }
+  /* Per-tool direct downloads. Dropbox share links are normalised to
+     dl=1 so a click downloads the file instead of opening the
+     Dropbox preview page; other hosts are left untouched. */
+  function downloadUrl(u){
+    u = String(u || "").trim();
+    if (!/^https?:\/\//i.test(u)) return "";
+    try {
+      var url = new URL(u);
+      if (/(^|\.)dropbox\.com$/i.test(url.hostname)) {
+        if (url.searchParams.get("dl") === "0") url.searchParams.set("dl", "1");
+        else if (!url.searchParams.has("dl") && !url.searchParams.has("raw")) url.searchParams.set("dl", "1");
+        return url.toString();
+      }
+    } catch(e) { return ""; }
+    return u;
+  }
+  function downloadButtons(t, side){
+    var exe = downloadUrl(t.downloadExe), zip = downloadUrl(t.downloadZip);
+    if (!exe && !zip) return "";
+    var out = "";
+    if (exe) out += '<a class="btn btn-primary" href="'+esc(exe)+'" rel="noopener">⬇ Download Setup (.exe)</a>';
+    if (zip) out += '<a class="btn '+(exe ? "btn-ghost" : "btn-primary")+'" href="'+esc(zip)+'" rel="noopener">⬇ Download Zip</a>';
+    out += '<p class="dl-note">Free 30-day trial included — full features, no card, no account.</p>';
+    return side ? out : '<div class="tool-downloads" id="tool-downloads">'+out+'</div>';
+  }
   /* This tool's own plans; site defaults fill any missing plan. */
   function plansFor(t, defaults){
     var own = {};
@@ -35,6 +60,8 @@
       +'<div><h3><a href="'+prefix()+'tools/'+esc(t.slug)+'.html">'+esc(t.name)+'</a></h3><span class="pid">'+esc(t.product_id)+'</span></div></div>'
       +'<p class="tag">'+esc(t.tagline)+'</p>'
       +'<div class="card-foot"><span class="chip">'+esc(t.category)+'</span>'
+      +((downloadUrl(t.downloadExe) || downloadUrl(t.downloadZip))
+        ? '<span class="chip dl-chip" title="Direct download available">⬇ Download</span>' : '')
       +(from != null ? '<span class="from-price">From '+money(from)+'</span>' : '')
       +'<a class="btn btn-ghost btn-sm" href="'+prefix()+'tools/'+esc(t.slug)+'.html">View tool →</a></div></article>';
   }
@@ -205,6 +232,15 @@
         set("tool-name", t.name); set("tool-tagline", t.tagline);
         var descEl=document.getElementById("tool-desc");
         if(descEl) descEl.innerHTML=richHtml(t.description);
+        /* Direct downloads near the top + in the sticky side card;
+           without links the trial CTA stays exactly as generated. */
+        var dlHtml = downloadButtons(t, false);
+        var dlEl = document.getElementById("tool-downloads");
+        if (dlEl) dlEl.outerHTML = dlHtml || '<div class="tool-downloads" id="tool-downloads" hidden></div>';
+        else if (dlHtml && descEl) descEl.insertAdjacentHTML("beforebegin", dlHtml);
+        var sideDl = document.getElementById("side-downloads");
+        if (sideDl) sideDl.innerHTML = downloadButtons(t, true)
+          || '<a class="btn btn-primary" href="https://masoomdev.online/apps/">Free 30-day trial</a>';
         /* This tool's own prices everywhere on its page. */
         plansFor(t, defaults).forEach(function(p){
           document.querySelectorAll('[data-tool-price="'+p.key+'"]').forEach(function(el){

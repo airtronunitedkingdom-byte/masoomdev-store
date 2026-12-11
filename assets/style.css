@@ -261,3 +261,11 @@ html[data-theme="dark"] .nav{box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .nav nav a[href="https://masoomdev.online"]{display:flex}
   .nav nav a.nav-cta{display:flex;justify-content:center;margin:8px 2px 2px;min-height:50px;border-top:0}
 }
+
+/* Per-tool direct downloads */
+.tool-downloads{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 6px}
+.tool-downloads .btn{flex:0 1 auto}
+.tool-downloads .dl-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.92rem}
+.side-card .dl-note{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+.dl-chip{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--border));font-weight:800}
+@media(max-width:560px){.tool-downloads .btn{flex:1 1 100%}}

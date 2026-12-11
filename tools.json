@@ -15,6 +15,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -54,6 +56,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -93,6 +97,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -132,6 +138,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -171,6 +179,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -210,6 +220,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -249,6 +261,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -288,6 +302,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "https://www.dropbox.com/scl/fi/eskkjnfedp0zjzzsdvw5g/KeyForge-Setup.exe?rlkey=zsu23bj6fg6iikc1nsryrm3t0&st=165cvbww&dl=1",
+    "downloadZip": "https://www.dropbox.com/scl/fi/x6xbzakp6dmy6gx5st45k/KeyForge-Setup.zip?rlkey=6jf1jonb9qbl03n6je8y9yl9u&st=vlbs0f6k&dl=1",
     "plans": [
       {
         "key": "30d",
@@ -327,6 +343,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -367,6 +385,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -406,6 +426,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -445,6 +467,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -484,6 +508,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -523,6 +549,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -562,6 +590,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -602,6 +632,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -641,6 +673,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -680,6 +714,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -719,6 +755,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -758,6 +796,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -797,6 +837,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -836,6 +878,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -875,6 +919,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -914,6 +960,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -953,6 +1001,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -992,6 +1042,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1031,6 +1083,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1070,6 +1124,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1110,6 +1166,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1149,6 +1207,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1188,6 +1248,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1228,6 +1290,8 @@
     ],
     "featured": true,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",
@@ -1267,6 +1331,8 @@
     ],
     "featured": false,
     "status": "published",
+    "downloadExe": "",
+    "downloadZip": "",
     "plans": [
       {
         "key": "30d",

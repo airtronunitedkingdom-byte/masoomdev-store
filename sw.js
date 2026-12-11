@@ -11,7 +11,7 @@
      cached-page / app-shell offline fallback. */
 "use strict";
 
-var VERSION = "v3";
+var VERSION = "v4";
 var CACHE = "masoomdev-store-" + VERSION;
 
 var PRECACHE = [

@@ -57,6 +57,7 @@ tr:hover td{background:#f6f7f7}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:#e5e5e5;color:#3c434a}
 .badge.pub{background:#d7f2dd;color:#14532d}.badge.draft{background:#fde8c8;color:#7a4b00}
 .badge.star{background:#efe4fd;color:#5a22a8}
+.badge.dl{background:#d7f2dd;color:#14532d}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .search{flex:1;min-width:200px;padding:10px 14px;border:1.5px solid #c3c4c7;border-radius:8px;font-size:.96rem}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}

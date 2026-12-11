@@ -9,6 +9,11 @@ array (key/label/price), editable individually in Admin → Edit Tool.
 site.json "plans" are only the defaults for new tools (and the runtime
 fallback for a tool with no plans of its own) — changing them never
 changes an existing tool's prices.
+
+Downloads are PER TOOL too: optional "downloadExe" / "downloadZip"
+URLs in tools.json (Admin → Edit Tool). Dropbox links are normalised
+to dl=1 so clicks download directly. Tools without links keep the
+free-trial CTA.
 """
 import json, os, html, datetime, re
 
@@ -193,9 +198,12 @@ def load_tools():
             t.setdefault("featured", t["slug"] in FEATURED)
             t.setdefault("status", "published")
             t.setdefault("plans", [dict(p) for p in SITE_PLANS])
+            t.setdefault("downloadExe", "")
+            t.setdefault("downloadZip", "")
         return tools
     tools = [dict(slug=s, name=n, product_id=p, category=c, hue=h, tagline=t,
                   description=f"<p>{html.escape(d)}</p>", features=fe, featured=(s in FEATURED), status="published",
+                  downloadExe="", downloadZip="",
                   plans=[dict(x) for x in SITE_PLANS]) for s, n, p, c, h, t, d, fe in TOOLS]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(tools, f, indent=2, ensure_ascii=False)
@@ -264,6 +272,35 @@ def rich_html(value):
     return "\n".join(f"<p>{esc(p.strip()).replace(chr(10), '<br>')}</p>"
                       for p in re.split(r"\n\s*\n", s) if p.strip())
 
+
+def download_url(u):
+    """Safe direct-download URL, or "" — Dropbox share links are
+    normalised to dl=1 (direct download, no preview page); other
+    hosts are left untouched. Mirrors assets/hydrate.js."""
+    u = str(u or "").strip()
+    if not re.match(r"https?://", u, re.I):
+        return ""
+    m = re.match(r"https?://([^/]+)", u, re.I)
+    host = m.group(1).lower() if m else ""
+    if host == "dropbox.com" or host.endswith(".dropbox.com"):
+        if re.search(r"[?&]dl=0(?=&|$)", u):
+            u = re.sub(r"([?&])dl=0(?=&|$)", r"\g<1>dl=1", u)
+        elif not re.search(r"[?&](dl|raw)=", u):
+            u += ("&" if "?" in u else "?") + "dl=1"
+    return u
+
+def download_buttons_html(t, side=False):
+    exe = download_url(t.get("downloadExe"))
+    zp = download_url(t.get("downloadZip"))
+    if not exe and not zp:
+        return "" if side else '<div class="tool-downloads" id="tool-downloads" hidden></div>'
+    out = ""
+    if exe:
+        out += f'<a class="btn btn-primary" href="{esc(exe)}" rel="noopener">⬇ Download Setup (.exe)</a>'
+    if zp:
+        out += f'<a class="btn {"btn-ghost" if exe else "btn-primary"}" href="{esc(zp)}" rel="noopener">⬇ Download Zip</a>'
+    out += '<p class="dl-note">Free 30-day trial included — full features, no card, no account.</p>'
+    return out if side else f'<div class="tool-downloads" id="tool-downloads">{out}</div>'
 
 def initials(name):
     caps = [ch for ch in name if ch.isupper()]
@@ -339,7 +376,7 @@ def card(t, prefix=""):
 <div style="display:flex;gap:14px;align-items:center"><div class="tile" style="--hue:{t['hue']}">{initials(t['name'])}</div>
 <div><h3><a href="{prefix}tools/{t['slug']}.html">{esc(t['name'])}</a></h3><span class="pid">{t['product_id']}</span></div></div>
 <p class="tag">{esc(t['tagline'])}</p>
-<div class="card-foot"><span class="chip">{esc(t['category'])}</span><span class="from-price">From {money(plan_price(t, '30d'))}</span>
+<div class="card-foot"><span class="chip">{esc(t['category'])}</span>{'<span class="chip dl-chip" title="Direct download available">⬇ Download</span>' if (download_url(t.get('downloadExe')) or download_url(t.get('downloadZip'))) else ''}<span class="from-price">From {money(plan_price(t, '30d'))}</span>
 <a class="btn btn-ghost btn-sm" href="{prefix}tools/{t['slug']}.html">View tool →</a></div>
 </article>"""
 
@@ -550,6 +587,8 @@ def build():
         related = [x for x in tools if x["category"] == t["category"] and x["slug"] != t["slug"]][:3]
         feats = "\n".join(f"<li>{esc(f)}</li>" for f in t["features"])
         rel = "\n".join(card(x, "../") for x in related)
+        dl_block = download_buttons_html(t)
+        side_dl = download_buttons_html(t, side=True) or f'<a class="btn btn-primary" href="{TRIAL_URL}">Free 30-day trial</a>'
         page = head(f"{t['name']} ({t['product_id']}) — {t['tagline']} | MasoomDev Store",
                     f"{t['name']}: {t['tagline']} Free 30-day trial, plans from {money(plan_price(t, '30d'))}, Lifetime {money(plan_price(t, 'lifetime'))}. Windows 10/11.",
                     f"/tools/{t['slug']}.html", "../") + f"""
@@ -561,6 +600,7 @@ def build():
 <div><h1 id="tool-name" style="font-size:clamp(1.8rem,4vw,2.6rem);margin:0">{esc(t['name'])}</h1>
 <span class="pid">Product ID {t['product_id']}</span> · <span class="chip">{esc(t['category'])}</span></div></div>
 <p class="lead" id="tool-tagline">{esc(t['tagline'])}</p>
+{dl_block}
 <div id="tool-desc" class="rich-content">{rich_html(t['description'])}</div>
 <h2 style="margin-top:30px">What it does</h2>
 <ul class="feat" id="tool-features">{feats}</ul>
@@ -576,7 +616,7 @@ def build():
 <aside class="side-card">
 <h3>Get {esc(t['name'])}</h3>
 <p class="muted small">Full features free for 30 days. No card, no account.</p>
-<a class="btn btn-primary" href="{TRIAL_URL}">Free 30-day trial</a>
+<div id="side-downloads">{side_dl}</div>
 <button class="btn btn-ghost" data-buy data-tool="{t['slug']}" data-plan="lifetime">Buy Lifetime — <span data-tool-price="lifetime">{money(plan_price(t, 'lifetime'))}</span></button>
 <div class="kv"><span>Product ID</span><b>{t['product_id']}</b></div>
 <div class="kv"><span>Trial</span><b>30 days, full features</b></div>
@@ -741,7 +781,9 @@ Static store website for the {len(tools)} MasoomDev Windows PC tools. No build s
 deploy this folder as-is (Vercel: framework preset "Other", output = root).
 
 - `tools.json` — the catalogue (single source of truth), including each
-  tool's own `plans` prices (per-tool pricing). Edit, then run `python3 generate.py`.
+  tool's own `plans` prices (per-tool pricing) and optional
+  `downloadExe` / `downloadZip` direct-download links (Admin → Edit Tool;
+  Dropbox links auto-normalise to dl=1). Edit, then run `python3 generate.py`.
 - `site.json` — store settings; its `plans` are only the DEFAULT prices
   pre-filled for new tools in Admin (changing them never changes an
   existing tool's prices).

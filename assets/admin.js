@@ -25,6 +25,24 @@
     });
   }
 
+  /* Download links: Dropbox share URLs are normalised to dl=1 on
+     save so clicks download directly instead of opening the Dropbox
+     preview page. Other hosts are stored untouched. */
+  function normalizeDownload(u){
+    u = String(u || "").trim();
+    if (!u) return "";
+    try {
+      var url = new URL(u);
+      if (/(^|\.)dropbox\.com$/i.test(url.hostname)) {
+        if (url.searchParams.get("dl") === "0") url.searchParams.set("dl", "1");
+        else if (!url.searchParams.has("dl") && !url.searchParams.has("raw")) url.searchParams.set("dl", "1");
+        return url.toString();
+      }
+    } catch(e) { /* not a URL — store as pasted */ }
+    return u;
+  }
+  function hasDownloads(t){ return !!(String(t.downloadExe||"").trim() || String(t.downloadZip||"").trim()); }
+
   function apiBase(){ return (state.site && state.site.apiBase) || "https://api.masoomdev.store"; }
   function adminKey(){ try { return sessionStorage.getItem("md-admin-key") || ""; } catch(e){ return ""; } }
   function ghToken(){ try { return sessionStorage.getItem("md-gh-token") || ""; } catch(e){ return ""; } }
@@ -429,12 +447,15 @@
       + "<a class='btn btn-sm' href='#add-tool'>➕ Add New</a>"
       + "<button class='btn btn-ghost btn-sm' id='export-btn'>⬇ Download tools.json</button></div>"
       + "<div class='panel'><div class='table-wrap'><table id='tools-table'>"
-      + "<tr><th>Name</th><th>Product ID</th><th>Category</th><th>Prices (30d → Lifetime)</th><th>Status</th><th>Featured</th><th>Actions</th></tr>"
+      + "<tr><th>Name</th><th>Product ID</th><th>Category</th><th>Prices (30d → Lifetime)</th><th>Download</th><th>Status</th><th>Featured</th><th>Actions</th></tr>"
       + state.tools.map(function(t){
           return "<tr data-search='"+esc((t.name+" "+t.product_id+" "+t.category).toLowerCase())+"'>"
             +"<td><b>"+esc(t.name)+"</b><div class='small muted'>"+esc(t.tagline)+"</div></td>"
             +"<td>"+esc(t.product_id)+"</td><td>"+esc(t.category)+"</td>"
             +"<td class='small'>"+toolPlans(t).map(function(p){return "$"+esc(p.price);}).join(" · ")+"</td>"
+            +"<td>"+(hasDownloads(t)
+                ? "<span class='badge dl' title='Download link added'>⬇ Added</span>"
+                : "<span class='small muted' title='No download link yet'>—</span>")+"</td>"
             +"<td><span class='badge "+(t.status==="draft"?"draft":"pub")+"'>"+esc(t.status||"published")+"</span></td>"
             +"<td>"+(t.featured?"<span class='badge star'>★ Featured</span>":"")+"</td>"
             +"<td class='row-actions'><button class='btn btn-ghost btn-sm' data-edit='"+esc(t.slug)+"'>Edit</button>"
@@ -484,6 +505,12 @@
       + "<option value='published'"+(t.status!=="draft"?" selected":"")+">Published</option>"
       + "<option value='draft'"+(t.status==="draft"?" selected":"")+">Draft (hidden)</option></select></div>"
       + "<div class='field'><label>Icon colour (hue 0–360)</label><input id='f-hue' type='number' min='0' max='360' value='"+(t.hue||260)+"'></div>"
+      + "<div class='field full'><label style='font-size:1rem;margin-top:10px'>⬇ Download links</label>"
+      + "<div class='small muted'>Direct download buttons on this tool's page. Leave empty to keep the trial button only. Dropbox links are switched to direct download (dl=1) automatically on save.</div></div>"
+      + "<div class='field'><label>Download link — Setup (.exe)</label>"
+      + "<input id='f-dl-exe' type='url' inputmode='url' placeholder='https://…/Setup.exe' value='"+esc(t.downloadExe||"")+"'></div>"
+      + "<div class='field'><label>Download link — Zip</label>"
+      + "<input id='f-dl-zip' type='url' inputmode='url' placeholder='https://…/Setup.zip' value='"+esc(t.downloadZip||"")+"'></div>"
       + "<div class='field full'><label style='font-size:1rem;margin-top:10px'>💲 This tool's prices (USD)</label>"
       + "<div class='small muted'>Each tool has its own prices — these four belong to <b>"+esc(t.name||"this tool")+"</b> only"
       + (isNew ? " (pre-filled from Settings → Default prices for new tools)" : "") + ".</div></div>"
@@ -511,6 +538,8 @@
       t.description = descEditor.getHtml();
       t.features = $("#f-feat",c).value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
       t.status = $("#f-status",c).value; t.hue = Number($("#f-hue",c).value)||260;
+      t.downloadExe = normalizeDownload($("#f-dl-exe",c).value);
+      t.downloadZip = normalizeDownload($("#f-dl-zip",c).value);
       t.featured = $("#f-featured",c).checked;
       t.plans = toolPlans(t).map(function(p){
         var v = Number($("#f-price-"+p.key, c).value);
@@ -532,6 +561,7 @@
   function renderAddTool(c) {
     toolForm(c, { name:"", slug:"", product_id:"", category:CATS[0], tagline:"", description:"",
                   features:[], hue:260, featured:false, status:"draft",
+                  downloadExe:"", downloadZip:"",
                   plans:defaultPlans() }, true);
   }
 

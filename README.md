@@ -4,7 +4,9 @@ Static store website for the 33 MasoomDev Windows PC tools. No build step:
 deploy this folder as-is (Vercel: framework preset "Other", output = root).
 
 - `tools.json` — the catalogue (single source of truth), including each
-  tool's own `plans` prices (per-tool pricing). Edit, then run `python3 generate.py`.
+  tool's own `plans` prices (per-tool pricing) and optional
+  `downloadExe` / `downloadZip` direct-download links (Admin → Edit Tool;
+  Dropbox links auto-normalise to dl=1). Edit, then run `python3 generate.py`.
 - `site.json` — store settings; its `plans` are only the DEFAULT prices
   pre-filled for new tools in Admin (changing them never changes an
   existing tool's prices).
