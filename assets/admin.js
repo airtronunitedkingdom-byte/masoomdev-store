@@ -842,9 +842,31 @@
     });
   }
 
-  /* ---------- login / logout ---------- */
-  function enter() {
-    return loadLocal().then(loadLicensing).then(showShell);
+  /* ---------- login / logout ----------
+     The admin is LOCKED behind the ADMIN_API_KEY: the shell is shown
+     only after the key verifies against the licensing API
+     (GET /api/admin/products with the Bearer key). There is no
+     continue-without-key path — a wrong key or an unreachable API
+     both stay on the login screen. */
+  function verifyAndEnter() {
+    return loadLocal().then(function(){
+      return api("/api/admin/products");
+    }).then(function(){
+      return loadLicensing();
+    }).then(showShell);
+  }
+  function loginFailed(ex) {
+    var msg = String((ex && ex.message) || ex);
+    try { sessionStorage.removeItem("md-admin-key"); } catch(e){}
+    var err = $("#login-err");
+    if (/unauthorized|401/i.test(msg)) {
+      err.textContent = "❌ Wrong key — the licensing API rejected it (401). Check the ADMIN_API_KEY and try again.";
+    } else {
+      err.textContent = "⚠️ Server se rabta nahi ho saka — could not reach the licensing API " +
+        "to verify the key. Internet connection check karke dobara try karein. " +
+        "Admin key ke baghair nahi khulega.";
+    }
+    err.style.display = "block";
   }
   document.addEventListener("DOMContentLoaded", function(){
     $("#hamb").addEventListener("click", function(){ $("#sidebar").classList.toggle("open"); });
@@ -853,7 +875,6 @@
       try { sessionStorage.removeItem("md-admin-key"); sessionStorage.removeItem("md-gh-token"); } catch(e){}
       location.hash = ""; location.reload();
     });
-    $("#cms-only").addEventListener("click", function(e){ e.preventDefault(); enter(); });
     $("#login-form").addEventListener("submit", function(e){
       e.preventDefault();
       var key = $("#admin-key").value.trim();
@@ -861,25 +882,18 @@
       if (!key) return;
       btn.disabled = true; btn.textContent = "Checking…"; err.style.display = "none";
       try { sessionStorage.setItem("md-admin-key", key); } catch(ex){}
-      loadLocal().then(function(){
-        return api("/api/admin/products");
-      }).then(function(){
-        return loadLicensing();
-      }).then(showShell).catch(function(ex){
-        var msg = String(ex.message || ex);
-        if (/unauthorized|401/i.test(msg)) {
-          try { sessionStorage.removeItem("md-admin-key"); } catch(e2){}
-          err.textContent = "❌ Wrong key — the licensing API rejected it (401). Check the ADMIN_API_KEY and try again.";
-          err.style.display = "block";
-        } else {
-          err.innerHTML = "⚠️ " + esc(CORS_NOTE) +
-            "<br><br><button class='btn btn-ghost btn-sm' id='login-anyway' type='button'>Continue to content manager anyway →</button>";
-          err.style.display = "block";
-          var b = $("#login-anyway");
-          if (b) b.addEventListener("click", function(){ loadLicensing().then(showShell); });
-        }
-      }).then(function(){ btn.disabled = false; btn.textContent = "Log in"; });
+      verifyAndEnter().catch(loginFailed).then(function(){
+        btn.disabled = false; btn.textContent = "Unlock admin";
+      });
     });
-    if (adminKey()) enter();
+    /* Same-tab reload: silently re-verify the session key; only a
+       verified key opens the shell, anything else returns to login. */
+    if (adminKey()) {
+      var btn = $("#login-btn");
+      btn.disabled = true; btn.textContent = "Checking saved key…";
+      verifyAndEnter().catch(loginFailed).then(function(){
+        btn.disabled = false; btn.textContent = "Unlock admin";
+      });
+    }
   });
 })();

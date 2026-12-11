@@ -15,16 +15,17 @@
   <div class="login-card">
     <img src="assets/logo.svg" alt="MasoomDev">
     <h1>MasoomDev Store Admin</h1>
-    <p>Paste your <b>ADMIN_API_KEY</b> to manage tools, licences and sales.
-       The key stays in this browser tab only (sessionStorage) — it is never saved in the site.</p>
+    <p>🔒 This admin is locked. Paste your <b>ADMIN_API_KEY</b> to unlock tools, blogs,
+       prices, licences and sales — nothing opens without the key.
+       The key is verified against the licensing API and stays in this browser
+       tab only (sessionStorage) — it is never saved in the site.</p>
     <div class="err" id="login-err"></div>
     <form id="login-form">
       <div class="field"><label for="admin-key">Admin API key</label>
       <input type="password" id="admin-key" autocomplete="off" placeholder="Paste ADMIN_API_KEY" required></div>
-      <button class="btn" type="submit" id="login-btn" style="width:100%">Log in</button>
+      <button class="btn" type="submit" id="login-btn" style="width:100%">Unlock admin</button>
     </form>
-    <p class="small muted" style="margin-top:14px">Licensing API: <span id="login-api">https://api.masoomdev.store</span><br>
-    <a href="#" id="cms-only">Continue to content manager only →</a> (licences/sales need the key)</p>
+    <p class="small muted" style="margin-top:14px">Licensing API: <span id="login-api">https://api.masoomdev.store</span></p>
   </div>
 </div>
 

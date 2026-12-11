@@ -36,7 +36,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "cursorfx",
@@ -75,7 +77,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "systelemetry",
@@ -114,7 +118,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "clipvault",
@@ -153,7 +159,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "recstudio",
@@ -192,7 +200,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "zipforge",
@@ -231,7 +241,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "cleanforge",
@@ -270,7 +282,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "keyforge",
@@ -309,7 +323,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "https://www.dropbox.com/scl/fi/eskkjnfedp0zjzzsdvw5g/KeyForge-Setup.exe?rlkey=zsu23bj6fg6iikc1nsryrm3t0&st=165cvbww&dl=1",
+    "downloadZip": "https://www.dropbox.com/scl/fi/x6xbzakp6dmy6gx5st45k/KeyForge-Setup.zip?rlkey=6jf1jonb9qbl03n6je8y9yl9u&st=vlbs0f6k&dl=1"
   },
   {
     "slug": "tubeforge",
@@ -348,7 +364,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "deskforge",
@@ -388,7 +406,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "snapforge",
@@ -427,7 +447,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "pdfforge",
@@ -466,7 +488,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "audioforge",
@@ -505,7 +529,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "gameboostforge",
@@ -544,7 +570,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "shareforge",
@@ -583,7 +611,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "authforge",
@@ -623,7 +653,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "resetforge",
@@ -662,7 +694,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "menuforge",
@@ -701,7 +735,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "uninstallforge",
@@ -740,7 +776,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "contextforge",
@@ -779,7 +817,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "sheetsyncforge",
@@ -818,7 +858,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "taskforge",
@@ -857,7 +899,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "downloadforge",
@@ -896,7 +940,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "wakeforge",
@@ -935,7 +981,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "macroforge",
@@ -974,7 +1022,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "foldersizeforge",
@@ -1013,7 +1063,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "cleansweepforge",
@@ -1052,7 +1104,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "unlockforge",
@@ -1091,7 +1145,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "paintforge",
@@ -1131,7 +1187,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "textforge",
@@ -1170,7 +1228,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "screenrecforge",
@@ -1209,7 +1269,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "voiceforge",
@@ -1249,7 +1311,9 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   },
   {
     "slug": "extforge",
@@ -1288,6 +1352,8 @@
         "label": "Lifetime",
         "price": 30
       }
-    ]
+    ],
+    "downloadExe": "",
+    "downloadZip": ""
   }
 ]
