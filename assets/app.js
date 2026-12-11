@@ -48,6 +48,7 @@ const PADDLE_CONFIG = {
       });
     }
     initMenu();
+    initActiveNav();
     initCatalogue();
     initBlogSearch();
     initPriceSearch();
@@ -55,6 +56,23 @@ const PADDLE_CONFIG = {
     initWhatsApp();
     initPwa();
   });
+
+
+  /* Highlight the current section in the header (tool pages count as
+     All Tools, article pages as Blog). */
+  function initActiveNav() {
+    var path = location.pathname;
+    var key = null;
+    if (/\/tools(\.html)?$/.test(path) || path.indexOf("/tools/") !== -1) key = "tools";
+    else if (/\/pricing(\.html)?$/.test(path)) key = "pricing";
+    else if (/\/(blog|article)(\.html)?$/.test(path) || path.indexOf("/articles/") !== -1) key = "blog";
+    else if (/\/support(\.html)?$/.test(path)) key = (location.hash === "#contact") ? "contact" : "support";
+    if (!key) return;
+    document.querySelectorAll('#main-nav a[data-nav="' + key + '"]').forEach(function (a) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
+    });
+  }
 
   /* Mobile hamburger menu (button/panel only visible below 720px via CSS) */
   function initMenu() {

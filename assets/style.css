@@ -207,3 +207,57 @@ table.price-table td:not(:first-child){font-weight:700}
 .install-btn{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;font-size:.9rem;white-space:nowrap}
 .install-btn:hover{background:var(--accent);color:#fff}
 @media(max-width:560px){.install-btn{padding:6px 10px;font-size:.85rem}.install-btn .install-label{display:none}}
+
+/* Rich HTML content (tool descriptions + article bodies) */
+.rich-content{line-height:1.75;overflow-wrap:anywhere}
+.rich-content p{margin:0 0 16px}
+.rich-content h2{font-size:clamp(1.35rem,2.6vw,1.7rem);margin:1.5em 0 .5em}
+.rich-content h3{font-size:1.18rem;margin:1.3em 0 .45em}
+.rich-content ul,.rich-content ol{margin:0 0 16px;padding-left:24px;line-height:1.75}
+.rich-content li{margin:4px 0}
+.rich-content blockquote{margin:0 0 18px;padding:14px 20px;border-left:4px solid var(--accent);
+  background:var(--surface2);border-radius:0 var(--radius-s) var(--radius-s) 0;color:var(--muted)}
+.rich-content blockquote p:last-child{margin-bottom:0}
+.rich-content img,.rich-img{max-width:100%;height:auto;border-radius:14px;display:block;margin:18px 0;box-shadow:var(--shadow)}
+.rich-content a{text-decoration:underline;text-underline-offset:3px}
+#tool-desc{font-size:1.02rem}
+.article-prose h3{margin:1.3em 0 .45em}
+.article-prose ol{line-height:1.75;margin:0 0 16px;padding-left:24px}
+.article-prose blockquote{margin:0 0 18px;padding:14px 20px;border-left:4px solid var(--accent);
+  background:var(--surface2);border-radius:0 var(--radius-s) var(--radius-s) 0;color:var(--muted)}
+.article-prose img{max-width:100%;height:auto;border-radius:14px;display:block;margin:18px 0;box-shadow:var(--shadow)}
+
+/* Header / menu bar — professional polish (desktop + mobile).
+   Uses theme variables throughout so dark theme and every Rebuild
+   palette keep applying. */
+.nav{box-shadow:0 10px 30px rgba(22,22,60,.07);backdrop-filter:blur(14px) saturate(1.4)}
+html[data-theme="dark"] .nav{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.nav-in{gap:14px;padding:10px 20px}
+.brand{letter-spacing:-.01em;padding:4px 2px;border-radius:12px}
+.brand img{box-shadow:0 4px 14px rgba(108,43,196,.35)}
+.brand .store{color:var(--accent)}
+.nav nav{gap:4px;align-items:center}
+.nav nav a{padding:8px 13px;border-radius:999px;line-height:1.25;transition:background .18s,color .18s}
+.nav nav a:hover{background:var(--surface2);color:var(--accent);text-decoration:none}
+.nav nav a.active{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:800}
+.nav nav a.nav-cta{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;
+  font-weight:800;padding:10px 18px;margin-left:8px;box-shadow:0 8px 20px rgba(108,43,196,.30);white-space:nowrap}
+.nav nav a.nav-cta:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+.theme-btn,.menu-btn{transition:background .18s,color .18s,border-color .18s}
+.theme-btn:hover,.menu-btn:hover{background:var(--surface2);color:var(--accent);border-color:var(--accent)}
+@media(max-width:1120px){.nav nav a[href="https://masoomdev.online"]{display:none}}
+@media(max-width:980px){.nav nav a.nav-cta{display:none}}
+@media(max-width:720px){
+  .nav-in{padding:9px 14px}
+  .nav nav{display:flex;flex-direction:column;align-items:stretch;gap:2px;
+    top:calc(100% + 10px);left:10px;right:10px;padding:8px;border-radius:18px;
+    box-shadow:0 24px 60px rgba(10,10,40,.22);
+    opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease,visibility .22s}
+  .nav nav.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .nav nav a{display:flex;align-items:center;min-height:48px;padding:12px 16px;border-radius:12px;font-size:1.02rem}
+  .nav nav a + a{border-top:1px solid var(--border)}
+  .nav nav a.active{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+  .nav nav a[href="https://masoomdev.online"]{display:flex}
+  .nav nav a.nav-cta{display:flex;justify-content:center;margin:8px 2px 2px;min-height:50px;border-top:0}
+}

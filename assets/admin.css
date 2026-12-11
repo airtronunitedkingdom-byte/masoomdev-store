@@ -74,3 +74,30 @@ tr:hover td{background:#f6f7f7}
   .form-grid{grid-template-columns:1fr}
   .topbar .view-site{display:none}
 }
+
+/* Rich HTML editor (tool description + article body) */
+.rich-editor{border:1.5px solid #c3c4c7;border-radius:10px;overflow:hidden;background:#fff}
+.rich-editor:focus-within{outline:2px solid #6c2bc4;outline-offset:0;border-color:#6c2bc4}
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:7px 8px;background:#f6f7f7;border-bottom:1px solid #dcdcde}
+.rich-btn{border:1px solid transparent;background:transparent;border-radius:7px;padding:6px 10px;font-size:.88rem;font-weight:600;color:#1d2327;line-height:1.2}
+.rich-btn:hover{background:#e9e4f7;border-color:#d6c8f2}
+.rich-btn.active{background:#6c2bc4;color:#fff}
+.rich-sep{width:1px;height:22px;background:#dcdcde;margin:0 4px}
+.rich-spacer{flex:1}
+.rich-media{padding:12px 14px;background:#fbf7ff;border-bottom:1px solid #e4d8fa}
+.rich-media-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.rich-media-row input[type=url]{flex:1;min-width:200px;padding:9px 12px;border:1.5px solid #c3c4c7;border-radius:8px;font-size:.94rem;font-family:inherit}
+.rich-media-note{margin-top:8px}
+.rich-media-status{margin-top:6px;min-height:1em}
+.rich-body{padding:16px 18px;line-height:1.7;font-size:1rem;overflow-wrap:anywhere}
+.rich-body:focus{outline:none}
+.rich-body p{margin:0 0 12px}
+.rich-body h2{font-size:1.45rem;margin:1.2em 0 .45em}
+.rich-body h3{font-size:1.18rem;margin:1.1em 0 .4em}
+.rich-body ul,.rich-body ol{margin:0 0 12px;padding-left:24px}
+.rich-body blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid #6c2bc4;background:#f6f1fd;border-radius:0 10px 10px 0;color:#3c434a}
+.rich-body img,.rich-img{max-width:100%;height:auto;border-radius:12px;display:block;margin:14px 0}
+.rich-body a{color:#6c2bc4;text-decoration:underline}
+.rich-source{width:100%;border:0;padding:16px 18px;font-family:Consolas,"Courier New",monospace;font-size:.9rem;line-height:1.6;background:#1d2327;color:#e8f5e9;resize:vertical}
+.rich-source:focus{outline:none}
+@media(max-width:860px){.rich-body{padding:14px}.rich-btn{padding:8px 9px}}

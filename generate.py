@@ -10,7 +10,7 @@ site.json "plans" are only the defaults for new tools (and the runtime
 fallback for a tool with no plans of its own) — changing them never
 changes an existing tool's prices.
 """
-import json, os, html, datetime
+import json, os, html, datetime, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://masoomdev.store"
@@ -195,13 +195,76 @@ def load_tools():
             t.setdefault("plans", [dict(p) for p in SITE_PLANS])
         return tools
     tools = [dict(slug=s, name=n, product_id=p, category=c, hue=h, tagline=t,
-                  description=d, features=fe, featured=(s in FEATURED), status="published",
+                  description=f"<p>{html.escape(d)}</p>", features=fe, featured=(s in FEATURED), status="published",
                   plans=[dict(x) for x in SITE_PLANS]) for s, n, p, c, h, t, d, fe in TOOLS]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(tools, f, indent=2, ensure_ascii=False)
     return tools
 
-def esc(s): return html.escape(s, quote=True)
+def esc(s): return html.escape(str(s), quote=True)
+
+def strip_tags(s):
+    """Plain-text view of rich HTML (meta descriptions, llms.txt)."""
+    text = re.sub(r"<[^>]+>", " ", str(s or ""))
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+def clean_rich(s):
+    """Light cleanup of owner-authored HTML: drop script-like elements,
+    event handlers and javascript: URLs; tag images for responsive CSS."""
+    s = re.sub(r"<(script|iframe|object|embed|form|link|meta|base)\b[^>]*>.*?</\1\s*>", "", s, flags=re.I | re.S)
+    s = re.sub(r"<(link|meta|base|embed)\b[^>]*>", "", s, flags=re.I)
+    s = re.sub(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", s, flags=re.I)
+    s = re.sub(r"(href|src)\s*=\s*(\")\s*javascript:[^\"]*\"", r"\1=\2#\2", s, flags=re.I)
+    s = re.sub(r"(href|src)\s*=\s*(')\s*javascript:[^']*'", r"\1=\2#\2", s, flags=re.I)
+    def _img(m):
+        tag = m.group(0)
+        if "rich-img" not in tag:
+            if re.search(r'class\s*=', tag, re.I):
+                tag = re.sub(r'(class\s*=\s*")', r'\1rich-img ', tag, count=1, flags=re.I)
+            else:
+                tag = tag.replace("<img", '<img class="rich-img"', 1)
+        if "loading=" not in tag:
+            tag = tag.replace("<img", '<img loading="lazy"', 1)
+        return tag
+    return re.sub(r"<img\b[^>]*>", _img, s, flags=re.I)
+
+def rich_html(value):
+    """Render a stored rich-text value. New values are HTML strings;
+    legacy values (article body arrays, plain-text descriptions)
+    convert to equivalent HTML so nothing looks different."""
+    if isinstance(value, list):
+        out, in_list = [], False
+        for para in value:
+            para = str(para).strip()
+            if not para:
+                continue
+            if para.startswith("- "):
+                if not in_list:
+                    out.append("<ul>"); in_list = True
+                out.append(f"<li>{esc(para[2:].strip())}</li>")
+                continue
+            if in_list:
+                out.append("</ul>"); in_list = False
+            if para.startswith("### "):
+                out.append(f"<h3>{esc(para[4:].strip())}</h3>")
+            elif para.startswith("## "):
+                out.append(f"<h2>{esc(para[3:].strip())}</h2>")
+            elif para.startswith("# "):
+                out.append(f"<h2>{esc(para[2:].strip())}</h2>")
+            else:
+                out.append(f"<p>{esc(para)}</p>")
+        if in_list:
+            out.append("</ul>")
+        return clean_rich("\n".join(out))
+    s = str(value or "").strip()
+    if not s:
+        return ""
+    if re.search(r"</?[a-z][^>]*>", s, re.I):
+        return clean_rich(s)
+    return "\n".join(f"<p>{esc(p.strip()).replace(chr(10), '<br>')}</p>"
+                      for p in re.split(r"\n\s*\n", s) if p.strip())
+
+
 def initials(name):
     caps = [ch for ch in name if ch.isupper()]
     return "".join(caps[:2]) if len(caps) >= 2 else name[:2]
@@ -238,12 +301,13 @@ def head(title, desc, path, prefix=""):
 <header class="nav"><div class="nav-in">
 <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.svg" alt="MasoomDev logo">MasoomDev&nbsp;<span class="store">Store</span></a>
 <nav id="main-nav">
-<a href="{prefix}tools.html">All Tools</a>
-<a href="{prefix}pricing.html">Pricing</a>
-<a href="{prefix}blog.html">Blog</a>
-<a href="{prefix}support.html">Support</a>
-<a href="{prefix}support.html#contact">Contact</a>
+<a href="{prefix}tools.html" data-nav="tools">All Tools</a>
+<a href="{prefix}pricing.html" data-nav="pricing">Pricing</a>
+<a href="{prefix}blog.html" data-nav="blog">Blog</a>
+<a href="{prefix}support.html" data-nav="support">Support</a>
+<a href="{prefix}support.html#contact" data-nav="contact">Contact</a>
 <a href="https://masoomdev.online">masoomdev.online</a>
+<a class="nav-cta" href="{TRIAL_URL}">Free 30-day trial</a>
 </nav>
 <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
 <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
@@ -365,27 +429,7 @@ def load_articles():
     return []
 
 def article_body_html(body):
-    out, in_list = [], False
-    for para in body or []:
-        para = str(para).strip()
-        if not para:
-            continue
-        if para.startswith("- "):
-            if not in_list:
-                out.append("<ul>"); in_list = True
-            out.append(f"<li>{esc(para[2:].strip())}</li>")
-            continue
-        if in_list:
-            out.append("</ul>"); in_list = False
-        if para.startswith("## "):
-            out.append(f"<h2>{esc(para[3:].strip())}</h2>")
-        elif para.startswith("# "):
-            out.append(f"<h2>{esc(para[2:].strip())}</h2>")
-        else:
-            out.append(f"<p>{esc(para)}</p>")
-    if in_list:
-        out.append("</ul>")
-    return "\n".join(out)
+    return rich_html(body)
 
 def article_card(a, prefix=""):
     tags = "".join(f'<span class="chip">{esc(t)}</span> ' for t in a.get("tags", []))
@@ -517,7 +561,7 @@ def build():
 <div><h1 id="tool-name" style="font-size:clamp(1.8rem,4vw,2.6rem);margin:0">{esc(t['name'])}</h1>
 <span class="pid">Product ID {t['product_id']}</span> · <span class="chip">{esc(t['category'])}</span></div></div>
 <p class="lead" id="tool-tagline">{esc(t['tagline'])}</p>
-<p id="tool-desc">{esc(t['description'])}</p>
+<div id="tool-desc" class="rich-content">{rich_html(t['description'])}</div>
 <h2 style="margin-top:30px">What it does</h2>
 <ul class="feat" id="tool-features">{feats}</ul>
 <h2 style="margin-top:30px">System requirements</h2>
@@ -581,14 +625,14 @@ def build():
     os.makedirs(os.path.join(ROOT, "articles"), exist_ok=True)
     for a in published_articles:
         tags = "".join(f'<span class="chip">{esc(t)}</span> ' for t in a.get("tags", []))
-        page = head(f"{a['title']} — MasoomDev Blog", a.get("excerpt", ""), f"/articles/{a['slug']}.html", "../") + f"""
+        page = head(f"{a['title']} — MasoomDev Blog", strip_tags(a.get("excerpt", "")), f"/articles/{a['slug']}.html", "../") + f"""
 <main data-article-slug="{a['slug']}"><section><div class="wrap"><div class="prose article-prose">
 <div class="crumb"><a href="../index.html">Store</a> › <a href="../blog.html">Blog</a> › {esc(a['title'])}</div>
 <div class="eyebrow">Blog · {esc(a.get('date',''))}</div>
 <h1 id="article-title" style="font-size:clamp(1.8rem,4vw,2.6rem);margin:8px 0">{esc(a['title'])}</h1>
 <p class="lead" id="article-excerpt">{esc(a.get('excerpt',''))}</p>
 <div id="article-tags" style="margin:10px 0 4px">{tags}</div>
-<div id="article-body">{article_body_html(a.get('body'))}</div>
+<div id="article-body" class="rich-content">{article_body_html(a.get('body'))}</div>
 <hr style="border:0;border-top:1px solid var(--border);margin:36px 0">
 <p><a class="btn btn-primary" href="{TRIAL_URL}">Try a tool free for 30 days</a>
 <a class="btn btn-ghost" href="../blog.html">← All articles</a></p>
@@ -703,6 +747,11 @@ deploy this folder as-is (Vercel: framework preset "Other", output = root).
   existing tool's prices).
 - `articles.json` — blog articles (title/slug/excerpt/body/date/tags/status). Managed
   from Admin → Blogs; public blog.html + articles/<slug>.html hydrate from it.
+  Tool descriptions and article bodies are rich HTML strings, edited in
+  Admin with a WordPress-style toolbar (or raw HTML via the </> toggle).
+  Images uploaded in the editor commit to `assets/uploads/` via the
+  GitHub Contents API (Settings token) and are referenced as
+  `/assets/uploads/<yyyy-mm>-<name>`.
 - `generate.py` — regenerates every HTML page, sitemap.xml, robots.txt, llms.txt.
 - `assets/app.js` — theme, catalogue search/filter, and the **Paddle checkout config**
   (paste price IDs at the top to switch Buy buttons live; until then they honestly

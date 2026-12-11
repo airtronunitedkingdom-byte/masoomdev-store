@@ -10,6 +10,11 @@ deploy this folder as-is (Vercel: framework preset "Other", output = root).
   existing tool's prices).
 - `articles.json` — blog articles (title/slug/excerpt/body/date/tags/status). Managed
   from Admin → Blogs; public blog.html + articles/<slug>.html hydrate from it.
+  Tool descriptions and article bodies are rich HTML strings, edited in
+  Admin with a WordPress-style toolbar (or raw HTML via the </> toggle).
+  Images uploaded in the editor commit to `assets/uploads/` via the
+  GitHub Contents API (Settings token) and are referenced as
+  `/assets/uploads/<yyyy-mm>-<name>`.
 - `generate.py` — regenerates every HTML page, sitemap.xml, robots.txt, llms.txt.
 - `assets/app.js` — theme, catalogue search/filter, and the **Paddle checkout config**
   (paste price IDs at the top to switch Buy buttons live; until then they honestly

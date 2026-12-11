@@ -146,6 +146,282 @@
     function stat(n,l){ return "<div class='stat'><div class='n'>"+esc(n)+"</div><div class='l'>"+esc(l)+"</div></div>"; }
   }
 
+
+  /* ---------- Rich HTML editor (tool description + article body) ---------- */
+  /* Stored value is an HTML string. Legacy values still load: article
+     body arrays (blank-line paragraphs, "## " headings, "- " bullets)
+     and plain-text descriptions are converted to equivalent HTML. */
+  function richToHtml(value) {
+    if (Array.isArray(value)) {
+      var out = [], inList = false;
+      value.forEach(function(raw){
+        var p = String(raw || "").trim(); if (!p) return;
+        if (p.indexOf("- ") === 0) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push("<li>" + esc(p.slice(2).trim()) + "</li>"); return;
+        }
+        if (inList) { out.push("</ul>"); inList = false; }
+        if (p.indexOf("## ") === 0) out.push("<h2>" + esc(p.slice(3).trim()) + "</h2>");
+        else if (p.indexOf("# ") === 0) out.push("<h2>" + esc(p.slice(2).trim()) + "</h2>");
+        else if (p.indexOf("### ") === 0) out.push("<h3>" + esc(p.slice(4).trim()) + "</h3>");
+        else out.push("<p>" + esc(p) + "</p>");
+      });
+      if (inList) out.push("</ul>");
+      return out.join("\n");
+    }
+    var s = String(value || "").trim();
+    if (!s) return "";
+    if (/<\/?[a-z][^>]*>/i.test(s)) return s;           /* already HTML */
+    return s.split(/\n\s*\n/).map(function(p){
+      return "<p>" + esc(p.trim()).replace(/\n/g, "<br>") + "</p>";
+    }).join("\n");
+  }
+  /* Light cleanup of owner-authored HTML before it is stored/rendered:
+     drop script-like elements, event handlers and javascript: URLs.
+     Normal formatting, links and images pass through untouched. */
+  function cleanRichHtml(html) {
+    var doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+    doc.querySelectorAll("script,iframe,object,embed,form,link,meta,base").forEach(function(el){ el.remove(); });
+    doc.querySelectorAll("*").forEach(function(el){
+      Array.prototype.slice.call(el.attributes).forEach(function(at){
+        var n = at.name.toLowerCase(), v = String(at.value || "").trim().toLowerCase();
+        if (n.indexOf("on") === 0) el.removeAttribute(at.name);
+        else if ((n === "href" || n === "src") && v.indexOf("javascript:") === 0) el.removeAttribute(at.name);
+      });
+      if (el.tagName === "IMG") {
+        el.classList.add("rich-img");
+        if (!el.getAttribute("alt")) el.setAttribute("alt", "");
+        var up = el.getAttribute("data-upload-src");
+        if (up) { el.setAttribute("src", up); el.removeAttribute("data-upload-src"); }
+      }
+    });
+    var out = doc.body.innerHTML.trim();
+    if (/^(<p>(\s|&nbsp;|<br\s*\/?>)*<\/p>)+$/i.test(out)) return "";
+    return out;
+  }
+  function richEditorHtml(id, label, value, minHeight) {
+    var btn = function(cmd, text, title){
+      return "<button type='button' class='rich-btn' data-rich-cmd='" + cmd + "' title='" + title + "'>" + text + "</button>";
+    };
+    return "<div class='field full rich-field'><label>" + label + "</label>"
+      + "<div class='rich-editor' id='" + id + "-wrap'>"
+      + "<div class='rich-toolbar' role='toolbar' aria-label='Formatting'>"
+      + btn("bold","<b>B</b>","Bold") + btn("italic","<i>I</i>","Italic") + btn("underline","<u>U</u>","Underline")
+      + "<span class='rich-sep'></span>"
+      + btn("h2","H2","Heading 2") + btn("h3","H3","Heading 3") + btn("p","¶","Paragraph")
+      + "<span class='rich-sep'></span>"
+      + btn("ul","• List","Bullet list") + btn("ol","1. List","Numbered list") + btn("quote","❝ Quote","Blockquote")
+      + "<span class='rich-sep'></span>"
+      + btn("link","🔗 Link","Insert link") + btn("image","🖼 Image","Upload or insert image")
+      + btn("clear","⌫ Clear","Clear formatting")
+      + "<span class='rich-spacer'></span>"
+      + "<button type='button' class='rich-btn rich-html-toggle' data-rich-cmd='html' title='Edit raw HTML'>&lt;/&gt; HTML</button>"
+      + "</div>"
+      + "<div class='rich-media' hidden>"
+      + "<div class='rich-media-row'><button type='button' class='btn btn-sm' data-rich-upload>⬆ Upload image</button>"
+      + "<input type='url' data-rich-url placeholder='…or paste an image URL (https://…)'>"
+      + "<button type='button' class='btn btn-ghost btn-sm' data-rich-url-btn>Insert URL</button></div>"
+      + "<div class='rich-media-note small muted'>Uploads go straight to the store repo (<code>assets/uploads/</code>) and appear on the site after the next deploy. Large images are resized to max 1600px wide first.</div>"
+      + "<div class='rich-media-status small' role='status'></div>"
+      + "<input type='file' accept='image/*' data-rich-file hidden>"
+      + "</div>"
+      + "<div class='rich-body' id='" + id + "' contenteditable='true' style='min-height:" + (minHeight || 180) + "px'></div>"
+      + "<textarea class='rich-source' id='" + id + "-source' rows='12' spellcheck='false' hidden></textarea>"
+      + "</div></div>";
+  }
+  function initRichEditor(c, id, value) {
+    var wrap = $("#" + id + "-wrap", c), body = $("#" + id, c), source = $("#" + id + "-source", c);
+    var media = $(".rich-media", wrap), status = $(".rich-media-status", wrap);
+    var fileInput = $("[data-rich-file]", wrap), urlInput = $("[data-rich-url]", wrap);
+    var htmlMode = false, savedRange = null;
+    body.innerHTML = richToHtml(value);
+    try { document.execCommand("styleWithCSS", false, false); } catch (e) {}
+    function saveSelection() {
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount && body.contains(sel.anchorNode)) savedRange = sel.getRangeAt(0).cloneRange();
+    }
+    body.addEventListener("keyup", saveSelection);
+    body.addEventListener("mouseup", saveSelection);
+    function restoreSelection() {
+      var cur = window.getSelection();
+      if (cur && cur.rangeCount && body.contains(cur.anchorNode)) {
+        savedRange = cur.getRangeAt(0).cloneRange();
+        return;
+      }
+      var range = savedRange;
+      body.focus();
+      if (range) {
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+      }
+    }
+    function exec(cmd, val) {
+      restoreSelection();
+      document.execCommand(cmd, false, val || null);
+      saveSelection();
+    }
+    function insertHtmlAtCursor(html) {
+      restoreSelection();
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount) sel.collapseToEnd();   /* never replace selected text */
+      document.execCommand("insertHTML", false, html);
+      saveSelection();
+    }
+    function setStatus(msg, isError) {
+      status.textContent = msg || "";
+      status.style.color = isError ? "#b32d2e" : "#14532d";
+      status.style.fontWeight = msg ? "600" : "";
+    }
+    wrap.querySelectorAll("[data-rich-cmd]").forEach(function(b){
+      b.addEventListener("mousedown", function(e){ e.preventDefault(); });
+      b.addEventListener("click", function(){
+        var cmd = b.getAttribute("data-rich-cmd");
+        if (cmd === "html") {
+          if (!htmlMode) {
+            source.value = cleanRichHtml(body.innerHTML);
+            body.hidden = true; source.hidden = false; htmlMode = true;
+            b.innerHTML = "👁 Visual"; b.classList.add("active");
+          } else {
+            body.innerHTML = richToHtml(source.value);
+            source.hidden = true; body.hidden = false; htmlMode = false;
+            b.innerHTML = "&lt;/&gt; HTML"; b.classList.remove("active");
+          }
+          return;
+        }
+        if (htmlMode) { setStatus("Switch back to Visual mode to use the toolbar.", true); return; }
+        if (cmd === "bold") exec("bold");
+        else if (cmd === "italic") exec("italic");
+        else if (cmd === "underline") exec("underline");
+        else if (cmd === "h2") exec("formatBlock", "H2");
+        else if (cmd === "h3") exec("formatBlock", "H3");
+        else if (cmd === "p") exec("formatBlock", "P");
+        else if (cmd === "ul") exec("insertUnorderedList");
+        else if (cmd === "ol") exec("insertOrderedList");
+        else if (cmd === "quote") exec("formatBlock", "BLOCKQUOTE");
+        else if (cmd === "clear") { exec("removeFormat"); exec("formatBlock", "P"); }
+        else if (cmd === "link") {
+          saveSelection();
+          var url = window.prompt("Link URL (https://…):", "https://");
+          if (!url || url === "https://") return;
+          restoreSelection();
+          var sel = window.getSelection();
+          if (sel && !sel.isCollapsed) document.execCommand("createLink", false, url);
+          else insertHtmlAtCursor("<a href='" + esc(url) + "'>" + esc(url) + "</a>");
+        }
+        else if (cmd === "image") {
+          saveSelection();
+          media.hidden = !media.hidden;
+          if (!media.hidden && !ghToken())
+            setStatus("⚠️ No GitHub token set — add one in Settings first to upload images. Inserting by URL still works.", true);
+          else if (!media.hidden) setStatus("");
+        }
+      });
+    });
+    $("[data-rich-url-btn]", wrap).addEventListener("click", function(){
+      var url = urlInput.value.trim();
+      if (!url) { setStatus("Paste an image URL first.", true); return; }
+      insertHtmlAtCursor("<p><img class='rich-img' src='" + esc(url) + "' alt=''></p><p><br></p>");
+      urlInput.value = ""; media.hidden = true; setStatus("");
+    });
+    $("[data-rich-upload]", wrap).addEventListener("click", function(){
+      saveSelection();
+      if (!ghToken()) {
+        setStatus("⚠️ No GitHub token set — go to Settings, paste your token, save, then upload. (Media uploads immediately; text still publishes later.)", true);
+        return;
+      }
+      fileInput.click();
+    });
+    fileInput.addEventListener("change", function(){
+      var file = fileInput.files && fileInput.files[0];
+      fileInput.value = "";
+      if (!file) return;
+      setStatus("Uploading " + file.name + "…");
+      uploadMediaImage(file).then(function(res){
+        var preview = "";
+        try { preview = URL.createObjectURL(res.blob); } catch (e) {}
+        insertHtmlAtCursor("<p><img class='rich-img' src='" + esc(preview || res.path) + "' data-upload-src='" + esc(res.path) + "' alt='" + esc(res.alt) + "'></p><p><br></p>");
+        media.hidden = true;
+        setStatus("✅ Uploaded to " + res.path + " — it goes live with the next deploy. Remember to Publish Changes for the text.");
+      }).catch(function(err){
+        setStatus("❌ Upload failed: " + err.message, true);
+      });
+    });
+    return {
+      getHtml: function(){ return cleanRichHtml(htmlMode ? source.value : body.innerHTML); }
+    };
+  }
+  /* Media: resize/compress large images, then commit the binary to
+     assets/uploads/ in the store repo via the GitHub Contents API
+     (same Settings token/repo as Publish). Name collisions get a
+     -2, -3, … suffix instead of overwriting. */
+  function blobToBase64(blob) {
+    return blob.arrayBuffer().then(function(buf){
+      var bytes = new Uint8Array(buf), bin = "", CH = 0x8000;
+      for (var i = 0; i < bytes.length; i += CH)
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+      return btoa(bin);
+    });
+  }
+  function prepareImage(file) {
+    var type = (file.type || "").toLowerCase();
+    if (type === "image/gif" || type === "image/svg+xml" || file.size < 400 * 1024)
+      return Promise.resolve({ blob: file, ext: null });
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        var scale = Math.min(1, 1600 / img.naturalWidth);
+        if (scale === 1 && file.size < 900 * 1024) { URL.revokeObjectURL(url); resolve({ blob: file, ext: null }); return; }
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        var outType = type === "image/png" ? "image/webp" : "image/jpeg";
+        canvas.toBlob(function(blob){
+          if (blob && blob.size < file.size)
+            resolve({ blob: blob, ext: outType === "image/webp" ? "webp" : "jpg" });
+          else resolve({ blob: file, ext: null });
+        }, outType, 0.85);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve({ blob: file, ext: null }); };
+      img.src = url;
+    });
+  }
+  function uploadMediaImage(file) {
+    if (!/^image\//.test(file.type || "")) return Promise.reject(new Error("that file is not an image."));
+    var repo = (state.site && state.site.githubRepo) || "";
+    if (!repo) return Promise.reject(new Error("no GitHub repo set in Settings."));
+    var headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken() };
+    return prepareImage(file).then(function(prep){
+      var dot = file.name.lastIndexOf(".");
+      var baseName = slugify(dot > 0 ? file.name.slice(0, dot) : file.name) || "image";
+      var ext = prep.ext || (dot > 0 ? file.name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "") : "png") || "png";
+      var now = new Date();
+      var stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      return blobToBase64(prep.blob).then(function(content){
+        function attempt(n) {
+          var name = stamp + "-" + baseName + (n > 1 ? "-" + n : "") + "." + ext;
+          var path = "assets/uploads/" + name;
+          var url = "https://api.github.com/repos/" + repo + "/contents/" + path;
+          return fetch(url, { headers: headers }).then(function(r){
+            if (r.ok) return attempt(n + 1);            /* name taken — suffix, never overwrite */
+            if (r.status !== 404) throw new Error("GitHub check failed (" + r.status + ").");
+            return fetch(url, { method: "PUT", headers: headers, body: JSON.stringify({
+              message: "Admin media upload: " + path, content: content
+            })}).then(function(r2){
+              if (!r2.ok) return r2.json().catch(function(){ return {}; }).then(function(j){
+                throw new Error("GitHub " + r2.status + ": " + (j.message || "upload failed") +
+                  (r2.status === 401 || r2.status === 403 ? " — check the token in Settings." : ""));
+              });
+              return { path: "/" + path, blob: prep.blob, alt: baseName.replace(/-/g, " ") };
+            });
+          });
+        }
+        return attempt(1);
+      });
+    });
+  }
+
   /* ---------- Tools list ---------- */
   function renderTools(c) {
     c.innerHTML = "<h1>Tools</h1><p class='sub'>Edit the catalogue, then <b>Publish Changes</b> to push tools.json to GitHub — Vercel redeploys automatically. Drafts stay off the public site.</p>"
@@ -202,7 +478,7 @@
       + "<div class='field'><label>Category</label><select id='f-cat'>"
       + CATS.map(function(x){return "<option"+(x===t.category?" selected":"")+">"+esc(x)+"</option>";}).join("") + "</select></div>"
       + "<div class='field full'><label>Tagline</label><input id='f-tag' value='"+esc(t.tagline)+"'></div>"
-      + "<div class='field full'><label>Description</label><textarea id='f-desc' rows='3'>"+esc(t.description||"")+"</textarea></div>"
+      + richEditorHtml("f-desc", "Description (HTML — formatting & images supported)", t.description, 170)
       + "<div class='field full'><label>Feature bullets (one per line)</label><textarea id='f-feat' rows='5'>"+esc((t.features||[]).join("\n"))+"</textarea></div>"
       + "<div class='field'><label>Status</label><select id='f-status'>"
       + "<option value='published'"+(t.status!=="draft"?" selected":"")+">Published</option>"
@@ -223,6 +499,7 @@
     function field(label,id,val,req){
       return "<div class='field'><label>"+label+"</label><input id='"+id+"' value='"+esc(val||"")+"'"+(req?" required":"")+"></div>";
     }
+    var descEditor = initRichEditor(c, "f-desc", t.description);
     $("#tool-form", c).addEventListener("submit", function(e){
       e.preventDefault();
       var slug = $("#f-slug",c).value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
@@ -231,7 +508,7 @@
       t.name = $("#f-name",c).value.trim(); t.slug = slug;
       t.product_id = $("#f-pid",c).value.trim().toUpperCase();
       t.category = $("#f-cat",c).value; t.tagline = $("#f-tag",c).value.trim();
-      t.description = $("#f-desc",c).value.trim();
+      t.description = descEditor.getHtml();
       t.features = $("#f-feat",c).value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
       t.status = $("#f-status",c).value; t.hue = Number($("#f-hue",c).value)||260;
       t.featured = $("#f-featured",c).checked;
@@ -300,13 +577,13 @@
     $("#export-articles-btn", c).addEventListener("click", function(){ download("articles.json", JSON.stringify(state.articles,null,2)); });
   }
   function articleForm(c, a, isNew) {
-    c.innerHTML = "<h1>"+(isNew?"Add New Article":"Edit Article")+"</h1><p class='sub'>Changes apply to the live blog after <b>Publish Changes</b>. Body: blank line = new paragraph, <b>## </b> = heading, <b>- </b> = bullet.</p>"
+    c.innerHTML = "<h1>"+(isNew?"Add New Article":"Edit Article")+"</h1><p class='sub'>Changes apply to the live blog after <b>Publish Changes</b>. The body is a rich HTML editor — formatting, images, or raw HTML via the &lt;/&gt; toggle.</p>"
       + "<form id='article-form' class='panel'><div class='form-grid'>"
       + "<div class='field full'><label>Title</label><input id='a-title' required value='"+esc(a.title||"")+"'></div>"
       + "<div class='field'><label>Slug (URL)</label><input id='a-slug' required value='"+esc(a.slug||"")+"' placeholder='auto from title'></div>"
       + "<div class='field'><label>Date</label><input id='a-date' type='date' value='"+esc(a.date||"")+"'></div>"
       + "<div class='field full'><label>Excerpt</label><textarea id='a-excerpt' rows='2'>"+esc(a.excerpt||"")+"</textarea></div>"
-      + "<div class='field full'><label>Body</label><textarea id='a-body' rows='14'>"+esc((a.body||[]).join("\n\n"))+"</textarea></div>"
+      + richEditorHtml("a-body", "Body (HTML — formatting & images supported)", a.body, 340)
       + "<div class='field'><label>Tags (comma separated)</label><input id='a-tags' value='"+esc((a.tags||[]).join(", "))+"'></div>"
       + "<div class='field'><label>Status</label><select id='a-status'>"
       + "<option value='published'"+(a.status!=="draft"?" selected":"")+">Published</option>"
@@ -315,6 +592,7 @@
       + "<div style='display:flex;gap:10px;margin-top:10px'><button class='btn' type='submit'>"+(isNew?"Add Article":"Save Changes")+"</button>"
       + "<a class='btn btn-ghost' href='#blogs'>← Back to Blogs</a></div>"
       + "<div class='okbox' id='art-ok' style='display:none'></div></form>";
+    var bodyEditor = initRichEditor(c, "a-body", a.body);
     var titleEl = $("#a-title",c), slugEl = $("#a-slug",c), slugTouched = !!a.slug;
     slugEl.addEventListener("input", function(){ slugTouched = true; });
     titleEl.addEventListener("input", function(){ if (!slugTouched) slugEl.value = slugify(titleEl.value); });
@@ -326,7 +604,7 @@
       a.title = titleEl.value.trim(); a.slug = slug;
       a.date = $("#a-date",c).value || new Date().toISOString().slice(0,10);
       a.excerpt = $("#a-excerpt",c).value.trim();
-      a.body = $("#a-body",c).value.split(/\n\s*\n/).map(function(s){return s.trim();}).filter(Boolean);
+      a.body = bodyEditor.getHtml();
       a.tags = $("#a-tags",c).value.split(",").map(function(s){return s.trim();}).filter(Boolean);
       a.status = $("#a-status",c).value;
       if (isNew) state.articles.push(a);
@@ -343,7 +621,7 @@
     articleForm(c, a, false);
   }
   function renderAddArticle(c) {
-    articleForm(c, { title:"", slug:"", excerpt:"", body:[], date:new Date().toISOString().slice(0,10),
+    articleForm(c, { title:"", slug:"", excerpt:"", body:"", date:new Date().toISOString().slice(0,10),
                      tags:[], status:"draft" }, true);
   }
 

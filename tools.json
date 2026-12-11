@@ -6,7 +6,7 @@
     "category": "Productivity",
     "hue": 262,
     "tagline": "Pin any window on top of everything else.",
-    "description": "Keep a video, a chat, or a reference window floating above your work. AlwaysOnTop pins any window so it never gets buried, and unpins it just as fast.",
+    "description": "<p>Keep a video, a chat, or a reference window floating above your work. AlwaysOnTop pins any window so it never gets buried, and unpins it just as fast.</p>",
     "features": [
       "Pin or unpin any open window in one click",
       "Window list with double-click to toggle",
@@ -45,7 +45,7 @@
     "category": "System & Performance",
     "hue": 200,
     "tagline": "Cursor trails, click ripples and a shake-to-find spotlight.",
-    "description": "Make your pointer impossible to lose. CursorFX adds a smooth trail, ripples where you click, soft click sounds, and a spotlight that appears when you shake the mouse — perfect for recordings, presentations and big screens.",
+    "description": "<p>Make your pointer impossible to lose. CursorFX adds a smooth trail, ripples where you click, soft click sounds, and a spotlight that appears when you shake the mouse — perfect for recordings, presentations and big screens.</p>",
     "features": [
       "Smooth cursor trail that follows your pointer",
       "Click ripples so every click is visible",
@@ -84,7 +84,7 @@
     "category": "System & Performance",
     "hue": 160,
     "tagline": "Live CPU, RAM, GPU, disk and network dashboard with a desktop HUD.",
-    "description": "See exactly what your PC is doing, live. SysTelemetry shows processor, memory, graphics, disk, network and battery in one clean dashboard, with an always-visible desktop HUD when you want it.",
+    "description": "<p>See exactly what your PC is doing, live. SysTelemetry shows processor, memory, graphics, disk, network and battery in one clean dashboard, with an always-visible desktop HUD when you want it.</p>",
     "features": [
       "Live CPU / RAM / GPU / disk / network / battery meters",
       "Optional desktop HUD overlay",
@@ -123,7 +123,7 @@
     "category": "Productivity",
     "hue": 280,
     "tagline": "Searchable clipboard history — never lose a copy again.",
-    "description": "Everything you copy is kept, searchable and one shortcut away: text, links, images and files. ClipVault turns the humble clipboard into a proper vault.",
+    "description": "<p>Everything you copy is kept, searchable and one shortcut away: text, links, images and files. ClipVault turns the humble clipboard into a proper vault.</p>",
     "features": [
       "Full clipboard history: text, links, images, files",
       "Instant search across everything you copied",
@@ -162,7 +162,7 @@
     "category": "Media & Creativity",
     "hue": 350,
     "tagline": "Screen recorder to MP4 with microphone and system sound.",
-    "description": "Record your screen to a clean MP4 — with your voice, your PC's sound, both, or neither. RecStudio is the straightforward recorder that just works.",
+    "description": "<p>Record your screen to a clean MP4 — with your voice, your PC&#x27;s sound, both, or neither. RecStudio is the straightforward recorder that just works.</p>",
     "features": [
       "Records to MP4 (H.264) up to 1080p",
       "Microphone + desktop audio, either, or none",
@@ -201,7 +201,7 @@
     "category": "Files & Folders",
     "hue": 40,
     "tagline": "Real ZIP, 7Z and GZ compression with before/after size proof.",
-    "description": "Compress files properly and see exactly how much space you saved. ZipForge creates real ZIP (DEFLATE), 7Z (LZMA2) and GZ archives, right from Explorer's right-click menu.",
+    "description": "<p>Compress files properly and see exactly how much space you saved. ZipForge creates real ZIP (DEFLATE), 7Z (LZMA2) and GZ archives, right from Explorer&#x27;s right-click menu.</p>",
     "features": [
       "ZIP, 7Z and GZ compression",
       "Before → after size proof for every archive",
@@ -240,7 +240,7 @@
     "category": "System & Performance",
     "hue": 140,
     "tagline": "Junk cleaner, safe registry cleaner and startup manager.",
-    "description": "A calm CCleaner alternative: clear junk files, tidy the registry (always with a backup first), uninstall programs properly, and control what starts with Windows — every change reversible.",
+    "description": "<p>A calm CCleaner alternative: clear junk files, tidy the registry (always with a backup first), uninstall programs properly, and control what starts with Windows — every change reversible.</p>",
     "features": [
       "Junk-file cleaning for Windows and browsers",
       "Registry cleaner that always writes a .reg backup first",
@@ -279,7 +279,7 @@
     "category": "Productivity",
     "hue": 220,
     "tagline": "A dedicated global hotkey for every application.",
-    "description": "Give every app its own shortcut key and launch or summon it from anywhere in Windows. KeyForge checks combinations are actually free before you assign them, so nothing clashes.",
+    "description": "<p>Give every app its own shortcut key and launch or summon it from anywhere in Windows. KeyForge checks combinations are actually free before you assign them, so nothing clashes.</p>",
     "features": [
       "One global hotkey per application",
       "Clash detection — taken combos are excluded first",
@@ -318,7 +318,7 @@
     "category": "Downloads & Sharing",
     "hue": 0,
     "tagline": "Download videos and audio for offline watching.",
-    "description": "Save videos and audio to your PC for offline use, in the quality you choose. TubeForge handles the fiddly parts — formats, merging, naming — so you just paste a link.",
+    "description": "<p>Save videos and audio to your PC for offline use, in the quality you choose. TubeForge handles the fiddly parts — formats, merging, naming — so you just paste a link.</p>",
     "features": [
       "Paste a link, pick quality, download",
       "Video or audio-only saves",
@@ -357,7 +357,7 @@
     "category": "Downloads & Sharing",
     "hue": 190,
     "tagline": "Control another PC on your home network — fast and private.",
-    "description": "AnyDesk-style remote control that never leaves your home network: stream the full PC or a single app window, transfer files both ways, share the clipboard, and even control from your phone's browser. No account, no time limit.",
+    "description": "<p>AnyDesk-style remote control that never leaves your home network: stream the full PC or a single app window, transfer files both ways, share the clipboard, and even control from your phone&#x27;s browser. No account, no time limit.</p>",
     "features": [
       "Full-PC or single-app streaming over your LAN",
       "File transfer both ways + clipboard sharing",
@@ -397,7 +397,7 @@
     "category": "Media & Creativity",
     "hue": 300,
     "tagline": "Screenshots with annotation and text extraction (OCR).",
-    "description": "Capture any part of your screen, mark it up, and pull the text straight out of the image with built-in OCR. SnapForge lives in the tray, ready the moment you need it.",
+    "description": "<p>Capture any part of your screen, mark it up, and pull the text straight out of the image with built-in OCR. SnapForge lives in the tray, ready the moment you need it.</p>",
     "features": [
       "Region, window and full-screen capture",
       "Annotation tools for quick mark-ups",
@@ -436,7 +436,7 @@
     "category": "Files & Folders",
     "hue": 10,
     "tagline": "Merge, split, rotate and convert PDFs — locally.",
-    "description": "The PDF jobs you actually do every week, done on your own PC: merge files, split pages, rotate, and convert — without uploading private documents to a stranger's website.",
+    "description": "<p>The PDF jobs you actually do every week, done on your own PC: merge files, split pages, rotate, and convert — without uploading private documents to a stranger&#x27;s website.</p>",
     "features": [
       "Merge and split PDFs in seconds",
       "Rotate and reorder pages",
@@ -475,7 +475,7 @@
     "category": "Media & Creativity",
     "hue": 320,
     "tagline": "Convert, trim and tidy audio files.",
-    "description": "Convert between audio formats, trim the parts you don't want, and clean up recordings. AudioForge is the small, honest audio toolbox for everyday jobs.",
+    "description": "<p>Convert between audio formats, trim the parts you don&#x27;t want, and clean up recordings. AudioForge is the small, honest audio toolbox for everyday jobs.</p>",
     "features": [
       "Convert between common audio formats",
       "Trim and cut recordings",
@@ -514,7 +514,7 @@
     "category": "System & Performance",
     "hue": 120,
     "tagline": "Free up resources so your game gets the whole PC.",
-    "description": "Before you play, GameBoostForge quiets background noise — pausing non-essential work and freeing memory — so your frames go to the game, not to Windows housekeeping.",
+    "description": "<p>Before you play, GameBoostForge quiets background noise — pausing non-essential work and freeing memory — so your frames go to the game, not to Windows housekeeping.</p>",
     "features": [
       "One-click boost before gaming",
       "Frees RAM and calms background tasks",
@@ -553,7 +553,7 @@
     "category": "Downloads & Sharing",
     "hue": 210,
     "tagline": "Share files between your devices without the cloud.",
-    "description": "Move files between your PCs and phone over your own network — no uploads, no accounts, no size-limit surprises. ShareForge keeps your files at home.",
+    "description": "<p>Move files between your PCs and phone over your own network — no uploads, no accounts, no size-limit surprises. ShareForge keeps your files at home.</p>",
     "features": [
       "Direct device-to-device file sharing",
       "No cloud upload, no account",
@@ -592,7 +592,7 @@
     "category": "Security & Privacy",
     "hue": 265,
     "tagline": "Two-factor codes in an encrypted vault that opens directly.",
-    "description": "Your TOTP, HOTP and Steam Guard codes on your desktop, in a vault encrypted at rest and protected by your Windows account — no master password to type, nothing in the cloud. Add accounts by QR, link or manual key, and back up to an encrypted file.",
+    "description": "<p>Your TOTP, HOTP and Steam Guard codes on your desktop, in a vault encrypted at rest and protected by your Windows account — no master password to type, nothing in the cloud. Add accounts by QR, link or manual key, and back up to an encrypted file.</p>",
     "features": [
       "TOTP, HOTP and Steam Guard codes",
       "Add by QR drag-and-drop, otpauth link or manual key",
@@ -632,7 +632,7 @@
     "category": "System & Performance",
     "hue": 180,
     "tagline": "Reset stuck Windows settings back to sane defaults.",
-    "description": "When Windows settings get tangled — file associations, icons, defaults — ResetForge puts them back the way they should be, one safe reset at a time.",
+    "description": "<p>When Windows settings get tangled — file associations, icons, defaults — ResetForge puts them back the way they should be, one safe reset at a time.</p>",
     "features": [
       "One-click resets for common Windows tangles",
       "Shows what will change before it changes it",
@@ -671,7 +671,7 @@
     "category": "Productivity",
     "hue": 240,
     "tagline": "Your own custom menus, one shortcut away.",
-    "description": "Build personal menus of the apps, folders, files and links you use all day, and summon them with a hotkey or a click. MenuForge is your desktop, organised your way.",
+    "description": "<p>Build personal menus of the apps, folders, files and links you use all day, and summon them with a hotkey or a click. MenuForge is your desktop, organised your way.</p>",
     "features": [
       "Custom menus of apps, folders and links",
       "Summon from a hotkey or tray click",
@@ -710,7 +710,7 @@
     "category": "System & Performance",
     "hue": 25,
     "tagline": "Uninstall programs properly — leftovers included.",
-    "description": "Windows' uninstaller leaves folders, registry entries and junk behind. UninstallForge closes the running program, removes it, then cleans its exact leftovers — with registry backups, and your personal files kept unless you say otherwise.",
+    "description": "<p>Windows&#x27; uninstaller leaves folders, registry entries and junk behind. UninstallForge closes the running program, removes it, then cleans its exact leftovers — with registry backups, and your personal files kept unless you say otherwise.</p>",
     "features": [
       "Closes running programs before uninstalling",
       "Removes exact-match leftover files and registry entries",
@@ -749,7 +749,7 @@
     "category": "Productivity",
     "hue": 255,
     "tagline": "Take control of the Explorer right-click menu.",
-    "description": "The right-click menu fills up with entries you never asked for. ContextForge lets you see, tidy and customise Explorer's context menu so it shows what you actually use.",
+    "description": "<p>The right-click menu fills up with entries you never asked for. ContextForge lets you see, tidy and customise Explorer&#x27;s context menu so it shows what you actually use.</p>",
     "features": [
       "See every context-menu entry in one place",
       "Enable, disable or remove clutter",
@@ -788,7 +788,7 @@
     "category": "Productivity",
     "hue": 150,
     "tagline": "Reconcile spreadsheets against reports, matched by order number.",
-    "description": "Compare your own sheet against an exported report and find what matches, what's missing and what differs — matched by order number, with fuzzy heading matching so column-name differences don't break the sync.",
+    "description": "<p>Compare your own sheet against an exported report and find what matches, what&#x27;s missing and what differs — matched by order number, with fuzzy heading matching so column-name differences don&#x27;t break the sync.</p>",
     "features": [
       "Matches rows by order number",
       "Fuzzy heading matching — renamed columns still sync",
@@ -827,7 +827,7 @@
     "category": "Productivity",
     "hue": 95,
     "tagline": "Reminders that actually get your attention.",
-    "description": "Simple, reliable reminders for Windows: set them in seconds, get a clear popup when they're due, snooze or dismiss. TaskForge lives quietly in the tray until it matters.",
+    "description": "<p>Simple, reliable reminders for Windows: set them in seconds, get a clear popup when they&#x27;re due, snooze or dismiss. TaskForge lives quietly in the tray until it matters.</p>",
     "features": [
       "Fast reminder creation",
       "Clear due-time popups with snooze",
@@ -866,7 +866,7 @@
     "category": "Downloads & Sharing",
     "hue": 205,
     "tagline": "Segmented multi-connection downloads with pause and resume.",
-    "description": "An IDM-style download manager: files arrive over multiple connections at once, pause and resume survive restarts, and servers without range support fall back gracefully to a single stream.",
+    "description": "<p>An IDM-style download manager: files arrive over multiple connections at once, pause and resume survive restarts, and servers without range support fall back gracefully to a single stream.</p>",
     "features": [
       "Multi-connection segmented downloading (default 8)",
       "Pause/resume that survives restarts",
@@ -905,7 +905,7 @@
     "category": "Downloads & Sharing",
     "hue": 175,
     "tagline": "Diagnose and fix Wake-on-LAN so your PC wakes when called.",
-    "description": "Wake-on-LAN fails silently for a dozen small reasons. WakeForge checks the settings that matter on the target PC and fixes what it can, so remote wake-ups actually work.",
+    "description": "<p>Wake-on-LAN fails silently for a dozen small reasons. WakeForge checks the settings that matter on the target PC and fixes what it can, so remote wake-ups actually work.</p>",
     "features": [
       "Checks the Wake-on-LAN settings that matter",
       "Fixes what's fixable, explains the rest",
@@ -944,7 +944,7 @@
     "category": "Automation & Control",
     "hue": 285,
     "tagline": "Record mouse and keyboard macros, play them back exactly.",
-    "description": "Record what you do once — clicks, movement, scrolling, drags, keys — and replay it on demand. MacroForge even shows a ghost mouse during playback so you can see what's happening.",
+    "description": "<p>Record what you do once — clicks, movement, scrolling, drags, keys — and replay it on demand. MacroForge even shows a ghost mouse during playback so you can see what&#x27;s happening.</p>",
     "features": [
       "Records clicks, movement, scroll, drag and keys",
       "Faithful playback with ghost-mouse preview",
@@ -983,7 +983,7 @@
     "category": "Files & Folders",
     "hue": 45,
     "tagline": "See folder sizes, sorted biggest first — Explorer can't.",
-    "description": "Explorer shows file sizes but never folder sizes. FolderSizeForge lists every subfolder with the total size of everything inside it, biggest first, so you can find what's eating your disk in seconds.",
+    "description": "<p>Explorer shows file sizes but never folder sizes. FolderSizeForge lists every subfolder with the total size of everything inside it, biggest first, so you can find what&#x27;s eating your disk in seconds.</p>",
     "features": [
       "Recursive folder sizes, sorted biggest first",
       "Exact bytes plus friendly KB/MB/GB",
@@ -1022,7 +1022,7 @@
     "category": "System & Performance",
     "hue": 135,
     "tagline": "All-in-one PC cleaner and maintenance toolbox.",
-    "description": "Junk cleaning for Windows and browsers, a conservative registry cleaner with full backups, plus uninstall, startup control, disk analysis, duplicate finding, restore points and a free-space drive wiper — one toolbox, no scare tactics.",
+    "description": "<p>Junk cleaning for Windows and browsers, a conservative registry cleaner with full backups, plus uninstall, startup control, disk analysis, duplicate finding, restore points and a free-space drive wiper — one toolbox, no scare tactics.</p>",
     "features": [
       "Custom clean for Windows and popular browsers",
       "Conservative registry cleaner, always with backups",
@@ -1061,7 +1061,7 @@
     "category": "Files & Folders",
     "hue": 15,
     "tagline": "Delete the folder Windows says is 'in use'.",
-    "description": "Give UnlockForge the file or folder Windows refuses to delete. It finds exactly which programs are locking it, shows you, and — only after asking — closes them and deletes it for you. Critical system processes are never touched.",
+    "description": "<p>Give UnlockForge the file or folder Windows refuses to delete. It finds exactly which programs are locking it, shows you, and — only after asking — closes them and deletes it for you. Critical system processes are never touched.</p>",
     "features": [
       "Finds the programs locking your file or folder",
       "Shows exact locked files before acting",
@@ -1100,7 +1100,7 @@
     "category": "Media & Creativity",
     "hue": 330,
     "tagline": "A friendly image editor with layers and editable text.",
-    "description": "The tools of Windows Paint, made easier — plus what Paint never had: a real layer system with ordering controls, text that stays editable forever, every font on your PC, and a project format that remembers it all.",
+    "description": "<p>The tools of Windows Paint, made easier — plus what Paint never had: a real layer system with ordering controls, text that stays editable forever, every font on your PC, and a project format that remembers it all.</p>",
     "features": [
       "Layers with bring-forward / send-backward ordering",
       "Text layers you can re-edit any time",
@@ -1140,7 +1140,7 @@
     "category": "Productivity",
     "hue": 230,
     "tagline": "Type a shortcut, press Space, get the full text — in any app.",
-    "description": "A system-wide text expander: type /sig anywhere — Word, browser, chat — press Space, and your full signature appears. Snippets sync with the Masoom Text Expander browser extension's format, and keystrokes are never logged or sent anywhere.",
+    "description": "<p>A system-wide text expander: type /sig anywhere — Word, browser, chat — press Space, and your full signature appears. Snippets sync with the Masoom Text Expander browser extension&#x27;s format, and keystrokes are never logged or sent anywhere.</p>",
     "features": [
       "Expands shortcuts in every Windows app",
       "{date}, {time} and {clipboard} placeholders",
@@ -1179,7 +1179,7 @@
     "category": "Media & Creativity",
     "hue": 355,
     "tagline": "Screen recording with a live drawing layer, MP4 or WebM.",
-    "description": "Record full screen or a region, your microphone and your PC's sound — and draw over the real desktop with pencil, highlighter and eraser while you record, so notes land in the video exactly as drawn. Everything stays on your PC.",
+    "description": "<p>Record full screen or a region, your microphone and your PC&#x27;s sound — and draw over the real desktop with pencil, highlighter and eraser while you record, so notes land in the video exactly as drawn. Everything stays on your PC.</p>",
     "features": [
       "Full-screen or region capture, MP4 or WebM",
       "Microphone + system sound, independently toggled",
@@ -1218,7 +1218,7 @@
     "category": "Automation & Control",
     "hue": 270,
     "tagline": "Control your mouse and keyboard entirely by voice.",
-    "description": "Speak and it happens: move the pointer, click anything on screen by its name ('click stop'), point precisely with a numbered grid, dictate text into any window. Commands work in English and Roman Urdu, tolerate small wording differences, and an optional AI Assist can interpret free-form sentences via your own local AI router.",
+    "description": "<p>Speak and it happens: move the pointer, click anything on screen by its name (&#x27;click stop&#x27;), point precisely with a numbered grid, dictate text into any window. Commands work in English and Roman Urdu, tolerate small wording differences, and an optional AI Assist can interpret free-form sentences via your own local AI router.</p>",
     "features": [
       "Click-by-name: say it, VoiceForge finds and clicks it",
       "English + Roman Urdu commands",
@@ -1258,7 +1258,7 @@
     "category": "Productivity",
     "hue": 195,
     "tagline": "Find where any browser extension lives on your PC — instantly.",
-    "description": "No more digging through AppData by extension ID. ExtForge scans Chrome, Edge and Brave — every profile — and lists each extension with its real name, ID, version and folder. Search, double-click, and the folder opens in Explorer.",
+    "description": "<p>No more digging through AppData by extension ID. ExtForge scans Chrome, Edge and Brave — every profile — and lists each extension with its real name, ID, version and folder. Search, double-click, and the folder opens in Explorer.</p>",
     "features": [
       "Scans Chrome, Edge and Brave, all profiles",
       "Store and unpacked/developer extensions both shown",

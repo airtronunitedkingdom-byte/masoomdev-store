@@ -49,7 +49,48 @@
       +'<div class="card-foot"><span>'+tags+'</span>'
       +'<a class="btn btn-ghost btn-sm" href="'+prefix()+'articles/'+esc(a.slug)+'.html">Read article →</a></div></article>';
   }
-  function bodyHtml(body){
+
+  /* Rich HTML (tool description / article body): stored as an HTML
+     string. Legacy values still render: article body arrays and
+     plain-text strings become paragraphs/headings/lists. */
+  function richHtml(value){
+    if (Array.isArray(value)) {
+      var out=[], inList=false;
+      value.forEach(function(raw){
+        var p=String(raw||"").trim(); if(!p) return;
+        if(p.indexOf("- ")===0){ if(!inList){out.push("<ul>");inList=true;} out.push("<li>"+esc(p.slice(2).trim())+"</li>"); return; }
+        if(inList){out.push("</ul>");inList=false;}
+        if(p.indexOf("## ")===0) out.push("<h2>"+esc(p.slice(3).trim())+"</h2>");
+        else if(p.indexOf("# ")===0) out.push("<h2>"+esc(p.slice(2).trim())+"</h2>");
+        else if(p.indexOf("### ")===0) out.push("<h3>"+esc(p.slice(4).trim())+"</h3>");
+        else out.push("<p>"+esc(p)+"</p>");
+      });
+      if(inList) out.push("</ul>");
+      return cleanRich(out.join("\n"));
+    }
+    var s=String(value||"").trim();
+    if(!s) return "";
+    if(/<\/?[a-z][^>]*>/i.test(s)) return cleanRich(s);
+    return s.split(/\n\s*\n/).map(function(p){
+      return "<p>"+esc(p.trim()).replace(/\n/g,"<br>")+"</p>";
+    }).join("\n");
+  }
+  function cleanRich(html){
+    var doc=new DOMParser().parseFromString(String(html||""),"text/html");
+    doc.querySelectorAll("script,iframe,object,embed,form,link,meta,base").forEach(function(el){el.remove();});
+    doc.querySelectorAll("*").forEach(function(el){
+      Array.prototype.slice.call(el.attributes).forEach(function(at){
+        var n=at.name.toLowerCase(), v=String(at.value||"").trim().toLowerCase();
+        if(n.indexOf("on")===0) el.removeAttribute(at.name);
+        else if((n==="href"||n==="src")&&v.indexOf("javascript:")===0) el.removeAttribute(at.name);
+      });
+      if(el.tagName==="IMG"){ el.classList.add("rich-img"); el.setAttribute("loading","lazy");
+        if(!el.getAttribute("alt")) el.setAttribute("alt",""); }
+    });
+    return doc.body.innerHTML;
+  }
+  function bodyHtml(body){ return richHtml(body); }
+  function legacyBodyHtml(body){
     var out=[], inList=false;
     (body||[]).forEach(function(raw){
       var p=String(raw||"").trim(); if(!p) return;
@@ -161,7 +202,9 @@
           return;
         }
         var set = function(id, v){ var el=document.getElementById(id); if(el&&v) el.textContent=v; };
-        set("tool-name", t.name); set("tool-tagline", t.tagline); set("tool-desc", t.description);
+        set("tool-name", t.name); set("tool-tagline", t.tagline);
+        var descEl=document.getElementById("tool-desc");
+        if(descEl) descEl.innerHTML=richHtml(t.description);
         /* This tool's own prices everywhere on its page. */
         plansFor(t, defaults).forEach(function(p){
           document.querySelectorAll('[data-tool-price="'+p.key+'"]').forEach(function(el){
