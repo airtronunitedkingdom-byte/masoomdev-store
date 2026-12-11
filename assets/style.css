@@ -38,6 +38,7 @@ section{padding:56px 0}
 .nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 .nav nav a{color:var(--text);font-weight:600;font-size:.96rem}
 .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:1rem;flex:none}
+.menu-btn{display:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:1.05rem;flex:none;align-items:center;justify-content:center;line-height:1}
 html[data-rb-nav="pill"] .nav{background:transparent;border:0;backdrop-filter:none}
 html[data-rb-nav="pill"] .nav-in{background:var(--nav-bg);border:1px solid var(--border);border-radius:999px;margin-top:10px;box-shadow:var(--shadow)}
 html[data-rb-nav="minimal"] .nav{background:transparent;border:0;backdrop-filter:none;position:absolute;left:0;right:0}
@@ -153,12 +154,25 @@ footer h4{color:var(--text);margin:0 0 10px}
   .side-card{position:static}
   .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
   section{padding:40px 0}.hero{padding:44px 0 36px}
-  .nav-in{flex-wrap:wrap;gap:8px 14px;padding:10px 16px}
-  .brand{font-size:1.05rem}.brand img{width:32px;height:32px}
-  .theme-btn{margin-left:auto}
-  .nav nav{order:3;width:100%;margin-left:0;gap:16px}
-  .nav nav a{font-size:.92rem}
-  .nav nav a[href^="https://masoomdev.online"]{display:none}
+}
+/* Mobile header: one compact row + hamburger dropdown (desktop unchanged) */
+@media(max-width:720px){
+  .nav-in{flex-wrap:nowrap;gap:8px;padding:10px 14px;position:relative}
+  .brand{font-size:1.02rem;gap:8px;min-width:0;white-space:nowrap}
+  .brand img{width:32px;height:32px}
+  .theme-btn{margin-left:auto;width:36px;height:36px}
+  .menu-btn{display:flex;width:36px;height:36px}
+  .nav nav{display:none;position:absolute;top:calc(100% + 8px);left:10px;right:10px;margin-left:0;
+    flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--border);
+    border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:60}
+  .nav nav.open{display:flex}
+  .nav nav a{font-size:1rem;padding:12px 14px;border-radius:10px}
+  .nav nav a:hover{background:var(--surface2);text-decoration:none}
+  .nav nav a + a{border-top:1px solid var(--border)}
+  html[data-rb-nav="pill"] .nav-in{margin-inline:10px}
+  footer{padding-bottom:175px}
+  footer .brand{font-size:.88rem;gap:7px;white-space:nowrap}
+  footer .brand img{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -178,7 +192,7 @@ footer h4{color:var(--text);margin:0 0 10px}
   box-shadow:0 10px 26px rgba(0,60,30,.35);text-decoration:none}
 .wa-float:hover{filter:brightness(1.08);text-decoration:none}
 .wa-float svg{width:28px;height:28px;fill:#fff}
-@media(max-width:560px){.wa-float{left:10px;bottom:10px;width:48px;height:48px}}
+@media(max-width:560px){.wa-float{left:10px;bottom:10px;width:44px;height:44px}.wa-float svg{width:24px;height:24px}}
 
 /* Per-tool pricing */
 .from-price{font-weight:800;color:var(--accent);white-space:nowrap}
@@ -192,3 +206,4 @@ table.price-table tbody tr:hover{background:var(--surface2)}
 table.price-table td:not(:first-child){font-weight:700}
 .install-btn{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;font-size:.9rem;white-space:nowrap}
 .install-btn:hover{background:var(--accent);color:#fff}
+@media(max-width:560px){.install-btn{padding:6px 10px;font-size:.85rem}.install-btn .install-label{display:none}}

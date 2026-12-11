@@ -47,6 +47,7 @@ const PADDLE_CONFIG = {
         paint();
       });
     }
+    initMenu();
     initCatalogue();
     initBlogSearch();
     initPriceSearch();
@@ -54,6 +55,33 @@ const PADDLE_CONFIG = {
     initWhatsApp();
     initPwa();
   });
+
+  /* Mobile hamburger menu (button/panel only visible below 720px via CSS) */
+  function initMenu() {
+    var btn = document.getElementById("menu-btn");
+    var nav = document.getElementById("main-nav");
+    if (!btn || !nav) return;
+    function close() {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Open menu");
+      btn.textContent = "☰";
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      btn.textContent = open ? "✕" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", close); });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !nav.contains(e.target)) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) close();
+    });
+  }
 
   /* PWA: service worker (public pages only — admin never loads app.js)
      + subtle Install button shown only when the browser offers install. */
@@ -71,7 +99,8 @@ const PADDLE_CONFIG = {
     btn.type = "button";
     btn.id = "install-btn";
     btn.className = "install-btn";
-    btn.textContent = "📲 Install app";
+    btn.innerHTML = "📲<span class=\"install-label\"> Install app</span>";
+    btn.setAttribute("aria-label", "Install app");
     btn.style.display = "none";
     var themeBtn = document.getElementById("theme-btn");
     if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(btn, themeBtn);

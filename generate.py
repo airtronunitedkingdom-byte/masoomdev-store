@@ -237,7 +237,7 @@ def head(title, desc, path, prefix=""):
 <body>
 <header class="nav"><div class="nav-in">
 <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.svg" alt="MasoomDev logo">MasoomDev&nbsp;<span class="store">Store</span></a>
-<nav>
+<nav id="main-nav">
 <a href="{prefix}tools.html">All Tools</a>
 <a href="{prefix}pricing.html">Pricing</a>
 <a href="{prefix}blog.html">Blog</a>
@@ -246,6 +246,7 @@ def head(title, desc, path, prefix=""):
 <a href="https://masoomdev.online">masoomdev.online</a>
 </nav>
 <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+<button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
 </div></header>
 """
 
